@@ -12,12 +12,11 @@ Co chybí, je v CONFIG prázdné a v sestavení se vypíše jako TODO.
 CONFIG = {
     "name": "Apartmán Mili",
     # Rezervační systém: Booking.com (očištěno o sledovací parametry chal_t a force_referer).
-    # Jazykové varianty podle standardního vzoru Booking (.cs/.pl/.de.html).
-    # TODO(majitel): ověřit, že PL a DE varianta odkazu se otevře správně.
+    # PL a DE odkazy dodal zadavatel (13. 12. 2026) včetně jazykových parametrů (lang, soz, lang_changed).
     "booking_url": {
         "cs": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.cs.html",
-        "pl": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.pl.html",
-        "de": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.de.html",
+        "pl": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.pl.html?lang=pl&soz=1&lang_changed=1",
+        "de": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.de.html?lang=de&soz=1&lang_changed=1",
     },
     # TODO(majitel): kontakty. Prázdné údaje se na webu nezobrazí.
     "email": "",
