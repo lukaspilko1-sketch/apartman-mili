@@ -387,6 +387,7 @@ def render(lang):
       <p class="eyebrow">{esc(t['book_eyebrow'])}</p>
       <h2>{esc(t['book_title'])}</h2>
       <p>{esc(t['book_text'])}</p>
+      <p>{esc(t['book_name_note'])}</p>
       {book_missing}
     </div>
     <a class="btn btn--primary btn--large" {book}>{esc(t['book_cta'])} <span class="arrow" aria-hidden="true">→</span></a>
