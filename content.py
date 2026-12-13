@@ -161,7 +161,6 @@ T = {
         # TODO(majitel): přistýlka z archivovaného inzerátu je pryč (Booking: přistýlky nejsou k dispozici). Ověřit.
         "sleep_note": "Apartmán je určen pro 4 hosty. Lůžkoviny jsou k dispozici.",
         "rooms_title": "Dispozice",
-        # Dispozice ponechána podle zadavatele (13. 12. 2026). Pozn.: Booking uvádí 1 ložnici a 3 postele, fotky ukazují pokoj s manželskou postelí a zvlášť pokoj s jednolůžkem.
         "rooms": ["Předsíň", "Obývací a ložnicový pokoj", "Kuchyně s jídelním stolem", "Koupelna se sprchovým koutem a WC"],
         "gallery_eyebrow": "Fotogalerie",
         "gallery_title": "Podívejte se dovnitř",
@@ -193,7 +192,6 @@ T = {
                 "Domácí mazlíčci povoleni (500 Kč za pobyt)",
             ]),
         ],
-        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
         "info_eyebrow": "Praktické informace",
         "info_title": "Před příjezdem",
         "info_items": [
@@ -336,7 +334,6 @@ T = {
                 "Zwierzęta domowe dozwolone (opłata 500 Kč za pobyt)",
             ]),
         ],
-        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
         "info_eyebrow": "Informacje praktyczne",
         "info_title": "Przed przyjazdem",
         "info_items": [
@@ -479,7 +476,6 @@ T = {
                 "Haustiere erlaubt (500 Kč pro Aufenthalt)",
             ]),
         ],
-        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
         "info_eyebrow": "Praktische Informationen",
         "info_title": "Vor der Anreise",
         "info_items": [
