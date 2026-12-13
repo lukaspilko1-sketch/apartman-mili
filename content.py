@@ -38,7 +38,7 @@ ENABLED_LANGS = ["cs", "pl", "de"]
 # Fotky jsou v assets/img/ (zdroj: inzerát na ceskehory.cz, originály v podklady/x1.jpg–x11.jpg).
 # TODO(majitel): fotky mají VODOZNAK ceskehory.cz. Nahradit originály bez vodoznaku pod stejnými
 # názvy souborů (nic dalšího se měnit nemusí). Rozměry (w, h) případně upravit podle nových souborů.
-PHOTOS_WATERMARKED = True
+PHOTOS_WATERMARKED = False
 
 
 def _p(file, w, h, cs, pl, de):
@@ -46,14 +46,14 @@ def _p(file, w, h, cs, pl, de):
 
 
 HERO_PHOTO = _p(
-    "hero-okoli.jpg", 1024, 682,
+    "hero-okoli.jpg", 1536, 1024,
     "Dům Beruška v Kořenově a okolní hory z ptačí perspektivy",
     "Dom Beruška w Kořenovie i okoliczne góry z lotu ptaka",
     "Haus Beruška in Kořenov und die umliegenden Berge aus der Vogelperspektive",
 )
 
 LOCATION_PHOTO = _p(
-    "okoli.jpg", 1024, 682,
+    "okoli.jpg", 1536, 1024,
     "Údolí v Kořenově s domem Beruška a zalesněnými kopci",
     "Dolina w Kořenovie z domem Beruška i zalesionymi wzgórzami",
     "Tal in Kořenov mit dem Haus Beruška und bewaldeten Hügeln",
@@ -61,39 +61,39 @@ LOCATION_PHOTO = _p(
 
 # Pořadí = pořadí v galerii (lightbox listuje stejně).
 GALLERY = [
-    _p("dum.jpg", 1024, 682,
+    _p("dum.jpg", 1536, 1024,
        "Dům Beruška s parkovištěm před vchodem",
        "Dom Beruška z parkingiem przed wejściem",
        "Haus Beruška mit Parkplatz vor dem Eingang"),
-    _p("obyvak.jpg", 1024, 768,
+    _p("obyvak.jpg", 1448, 1086,
        "Obývací pokoj s rozkládací pohovkou, televizí a komodou",
        "Pokój dzienny z rozkładaną sofą, telewizorem i komodą",
        "Wohnraum mit Schlafsofa, Fernseher und Kommode"),
-    _p("kuchyn.jpg", 768, 1024,
+    _p("kuchyn.jpg", 1086, 1448,
        "Kuchyň s varnou deskou, troubou a bílými skříňkami",
        "Kuchnia z płytą grzewczą, piekarnikiem i białymi szafkami",
        "Küche mit Kochfeld, Backofen und weißen Schränken"),
-    _p("postel-dvoulozko.jpg", 1024, 768,
+    _p("postel-dvoulozko.jpg", 1448, 1086,
        "Pokoj s manželskou postelí",
        "Pokój z łóżkiem małżeńskim",
        "Zimmer mit Doppelbett"),
-    _p("koupelna.jpg", 768, 1024,
+    _p("koupelna.jpg", 1086, 1448,
        "Koupelna se sprchovým koutem, umyvadlem a WC",
        "Łazienka z kabiną prysznicową, umywalką i WC",
        "Bad mit Duschkabine, Waschbecken und WC"),
-    _p("jidelni-stul.jpg", 768, 1024,
+    _p("jidelni-stul.jpg", 1086, 1448,
        "Jídelní stůl u okna s výhledem do přírody",
        "Stół jadalny przy oknie z widokiem na przyrodę",
        "Esstisch am Fenster mit Blick ins Grüne"),
-    _p("postel-jednolozko.jpg", 768, 1024,
+    _p("postel-jednolozko.jpg", 1086, 1448,
        "Pokoj s jednolůžkem",
        "Pokój z łóżkiem pojedynczym",
        "Zimmer mit Einzelbett"),
-    _p("predsin.jpg", 768, 1024,
+    _p("predsin.jpg", 1086, 1448,
        "Předsíň s regálem na obuv a výhledem do kuchyně",
        "Przedpokój z regałem na buty i widokiem na kuchnię",
        "Flur mit Schuhregal und Blick in die Küche"),
-    _p("kuchyn-roh.jpg", 768, 1024,
+    _p("kuchyn-roh.jpg", 1086, 1448,
        "Kuchyňský kout s mikrovlnnou troubou a lednicí",
        "Kącik kuchenny z kuchenką mikrofalową i lodówką",
        "Küchenecke mit Mikrowelle und Kühlschrank"),
