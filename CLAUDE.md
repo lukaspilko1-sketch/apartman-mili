@@ -26,5 +26,19 @@ Po `npm install` + `npx playwright install chromium` (jednorázově). Žádný d
 ## Pravidla
 - Nic si nevymýšlet (ceny, kontakty, vybavení). Chybějící údaje = `TODO(majitel)`, vymyšlené věty = komentář `NÁVRH: ke schválení`.
 - Bez frameworku, bez Google Fonts CDN, bez trackerů/cookies/iframů, bez nového build řetězce bez souhlasu.
-- Git: commity malé, česky (`feat:`, `fix:`, `content:`, `style:`). Repo je nadřazená složka `Weby`; `apartman-mili/` je zatím untracked. Nic necommitovat/neměnit bez pokynu.
+- Git: vlastní repo, `origin` = https://github.com/lukaspilko1-sketch/apartman-mili.git (větev `main`, GitHub Pages ze složky `/ (root)`). Commity po logických celcích, malé, česky (`feat:`, `fix:`, `content:`, `style:`, `chore:`). **Push až po schválení Lukášem.** Správu repa a jeho veřejnost (viditelnost, `podklady/`) řeší Lukáš sám.
+- Konce řádků: `.gitattributes` vynucuje LF (`* text=auto eol=lf`, obrázky binary), `build.py` zapisuje generované soubory s `newline="\n"`. Po rebuildu se nesmí změnit `git status`.
 - Na konci každé fáze: hotovo, screenshoty, nové TODO/NÁVRH, vlastní rozhodnutí, otázky; pak počkat na schválení.
+
+## Aktuální rozhodnutí
+- **Rezervační systém:** Booking.com. Adresy jsou v `CONFIG["booking_url"]` (slovník `cs`/`pl`/`de`, PL a DE s jazykovými parametry od zadavatele). Všechna tlačítka „Rezervovat“ i CTA v Kontaktu používají tuto adresu.
+- **Kontakt:** zatím jen přes Booking.com, záměrně. E-mail, telefon, WhatsApp a provozovatel v `CONFIG` zůstávají prázdné a na webu se nezobrazí.
+- **Fotky:** `assets/img/` obsahuje fotky majitelů bez vodoznaku, souhlas s jejich zveřejněním je potvrzen. Varianty (`srcset`, WebP) vyrábí `python tools/optimize_images.py` z originálů v `podklady/x1–x11.jpg`.
+- **Dispozice** („Obývací a ložnicový pokoj“) a sekce „Před příjezdem“ (údaje z Booking.com) jsou schválené, texty neměnit bez pokynu.
+- Menu přepíná na mobilní verzi do 1180 px (nejširší je polské menu, počítá se i se 4. jazykem).
+
+## Budoucí úkoly (neblokující)
+- Vlastní e-mail a telefon, provozovatel/IČO.
+- Doména, nastavení `site_url` a zapnutí indexace (`CONFIG["indexing"] = True`).
+- Anglická verze (zatím ne, viz `ENABLED_LANGS`).
+- Kontrola PL a DE rodilým mluvčím.
