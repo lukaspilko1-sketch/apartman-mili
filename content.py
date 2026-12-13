@@ -241,7 +241,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Máte dotaz?",
         # NÁVRH: ke schválení
-        "contact_lead": "Veškerá komunikace s ubytovatelem probíhá přes Booking.com. Tam také zjistíte volné termíny a ceny, nebo ubytovateli napíšete dotaz.",
+        "contact_lead": "Rádi vám zodpovíme vaše otázky na odkazu níže. Na Booking.com také zjistíte volné termíny a ceny.",
         "contact_cta": "Napsat ubytovateli na Booking.com",
         "address_label": "Adresa",
         "email_label": "E-mail",
@@ -382,7 +382,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Masz pytanie?",
         # NÁVRH: ke schválení (překlad z CS)
-        "contact_lead": "Cała komunikacja z gospodarzem odbywa się przez Booking.com. Tam sprawdzisz też wolne terminy i ceny albo napiszesz do gospodarza.",
+        "contact_lead": "Chętnie odpowiemy na Twoje pytania pod linkiem poniżej. Na Booking.com sprawdzisz też wolne terminy i ceny.",
         "contact_cta": "Napisz do gospodarza na Booking.com",
         "address_label": "Adres",
         "email_label": "E-mail",
@@ -523,7 +523,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Haben Sie Fragen?",
         # NÁVRH: ke schválení (překlad z CS)
-        "contact_lead": "Die gesamte Kommunikation mit dem Gastgeber läuft über Booking.com. Dort sehen Sie auch freie Termine und Preise oder schreiben dem Gastgeber eine Nachricht.",
+        "contact_lead": "Ihre Fragen beantworten wir gern über den Link unten. Auf Booking.com sehen Sie auch freie Termine und Preise.",
         "contact_cta": "Gastgeber auf Booking.com schreiben",
         "address_label": "Adresse",
         "email_label": "E-Mail",
