@@ -40,9 +40,8 @@ CONFIG = {
 # (stejné klíče jako T["cs"], včetně "alt" u fotek) a přidat "en" do tohoto seznamu.
 ENABLED_LANGS = ["cs", "pl", "de"]
 
-# Fotky jsou v assets/img/ (zdroj: inzerát na ceskehory.cz, originály v podklady/x1.jpg–x11.jpg).
-# TODO(majitel): fotky mají VODOZNAK ceskehory.cz. Nahradit originály bez vodoznaku pod stejnými
-# názvy souborů (nic dalšího se měnit nemusí). Rozměry (w, h) případně upravit podle nových souborů.
+# Fotky majitelů, bez vodoznaku, souhlas se zveřejněním potvrzen. Originály jsou v podklady/x1.jpg–x11.jpg,
+# varianty pro web (srcset, WebP) vyrábí tools/optimize_images.py.
 PHOTOS_WATERMARKED = False
 
 
@@ -240,7 +239,6 @@ T = {
         "book_missing": "Odkaz na rezervační systém bude doplněn.",
         "contact_eyebrow": "Kontakt",
         "contact_title": "Máte dotaz?",
-        # NÁVRH: ke schválení
         "contact_lead": "Na otázky rádi odpovíme přes Booking.com. Tam také zjistíte volné termíny a ceny.",
         "contact_cta": "Napsat ubytovateli na Booking.com",
         "address_label": "Adresa",
