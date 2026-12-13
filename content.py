@@ -30,7 +30,7 @@ CONFIG = {
     "indexing": False,
     "street": "Kořenov 659",
     "locality": "Kořenov",
-    "postal_code": "",  # TODO(majitel): PSČ
+    "postal_code": "468 49",  # z inzerátu na Booking.com (13. 12. 2026)
     "country": "CZ",
     "lat": 50.761286,
     "lon": 15.384355,
@@ -156,10 +156,11 @@ T = {
             "1× manželská postel",
             "1× samostatné lůžko",
             "1× rozkládací pohovka",
-            "1× přistýlka",
         ],
+        # TODO(majitel): přistýlka z archivovaného inzerátu je pryč (Booking: přistýlky nejsou k dispozici). Ověřit.
         "sleep_note": "Apartmán je určen pro 4 hosty. Lůžkoviny jsou k dispozici.",
         "rooms_title": "Dispozice",
+        # TODO(majitel): dispozice. Booking uvádí 1 ložnici a 3 postele, fotky ukazují pokoj s manželskou postelí a zvlášť pokoj s jednolůžkem.
         "rooms": ["Předsíň", "Obývací a ložnicový pokoj", "Kuchyně s jídelním stolem", "Koupelna se sprchovým koutem a WC"],
         "gallery_eyebrow": "Fotogalerie",
         "gallery_title": "Podívejte se dovnitř",
@@ -173,6 +174,8 @@ T = {
                 "Myčka nádobí",
                 "Lednice",
                 "Rychlovarná konvice",
+                "Kávovar",
+                "Toustovač",
                 "Kompletní nádobí",
             ]),
             ("Koupelna", [
@@ -188,6 +191,16 @@ T = {
                 "Ohniště",
                 "Domácí mazlíčci po domluvě",
             ]),
+        ],
+        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
+        "info_eyebrow": "Praktické informace",
+        "info_title": "Před příjezdem",
+        "info_items": [
+            ("Příjezd a odjezd", "Příjezd od 12:00, odjezd do 10:30. Čas příjezdu prosím oznamte předem."),
+            ("Parkování", "Parkování zdarma přímo u domu, rezervace parkovacího místa není nutná."),
+            ("Domácí mazlíčci", "Povoleni, nejvýše jedno zvíře na rezervaci a za příplatek. Podmínky najdete v rezervaci."),
+            ("Děti", "Ubytovat se mohou hosté každého věku. Dětskou postýlku zdarma připravíme na vyžádání podle dostupnosti."),
+            ("Pravidla v domě", "Ve všech prostorách je zakázáno kouřit. Noční klid je od 22:00 do 6:00. Večírky a akce nejsou povoleny."),
         ],
         "loc_eyebrow": "Lokalita",
         "loc_title": "Všechno důležité nablízku",
@@ -286,7 +299,6 @@ T = {
             "1× łóżko małżeńskie",
             "1× łóżko pojedyncze",
             "1× rozkładana sofa",
-            "1× dostawka",
         ],
         "sleep_note": "Apartament jest przeznaczony dla 4 osób. Pościel jest dostępna na miejscu.",
         "rooms_title": "Układ",
@@ -303,6 +315,8 @@ T = {
                 "Zmywarka",
                 "Lodówka",
                 "Czajnik elektryczny",
+                "Ekspres do kawy",
+                "Toster",
                 "Pełne wyposażenie w naczynia",
             ]),
             ("Łazienka", [
@@ -318,6 +332,16 @@ T = {
                 "Palenisko",
                 "Zwierzęta domowe po uzgodnieniu",
             ]),
+        ],
+        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
+        "info_eyebrow": "Informacje praktyczne",
+        "info_title": "Przed przyjazdem",
+        "info_items": [
+            ("Przyjazd i wyjazd", "Zameldowanie od 12:00, wymeldowanie do 10:30. Prosimy o wcześniejsze podanie godziny przyjazdu."),
+            ("Parking", "Bezpłatny parking tuż przy domu, rezerwacja miejsca nie jest potrzebna."),
+            ("Zwierzęta domowe", "Dozwolone, najwyżej jedno zwierzę na rezerwację i za dodatkową opłatą. Warunki znajdziesz w rezerwacji."),
+            ("Dzieci", "Mogą zatrzymać się goście w każdym wieku. Łóżeczko dziecięce zapewniamy bezpłatnie na życzenie, w zależności od dostępności."),
+            ("Zasady w domu", "We wszystkich pomieszczeniach obowiązuje zakaz palenia. Cisza nocna trwa od 22:00 do 6:00. Imprezy i wydarzenia są niedozwolone."),
         ],
         "loc_eyebrow": "Lokalizacja",
         "loc_title": "Wszystko ważne w pobliżu",
@@ -416,7 +440,6 @@ T = {
             "1× Doppelbett",
             "1× Einzelbett",
             "1× Schlafsofa",
-            "1× Zustellbett",
         ],
         "sleep_note": "Das Apartment bietet Platz für 4 Gäste. Bettwäsche ist vorhanden.",
         "rooms_title": "Aufteilung",
@@ -433,6 +456,8 @@ T = {
                 "Geschirrspüler",
                 "Kühlschrank",
                 "Wasserkocher",
+                "Kaffeemaschine",
+                "Toaster",
                 "Vollständiges Geschirr",
             ]),
             ("Bad", [
@@ -448,6 +473,16 @@ T = {
                 "Feuerstelle",
                 "Haustiere nach Absprache",
             ]),
+        ],
+        # NÁVRH: ke schválení (údaje z inzerátu na Booking.com, 13. 12. 2026)
+        "info_eyebrow": "Praktische Informationen",
+        "info_title": "Vor der Anreise",
+        "info_items": [
+            ("An- und Abreise", "Check-in ab 12:00 Uhr, Check-out bis 10:30 Uhr. Bitte teilen Sie uns Ihre Ankunftszeit im Voraus mit."),
+            ("Parken", "Kostenloser Parkplatz direkt am Haus, eine Reservierung des Stellplatzes ist nicht nötig."),
+            ("Haustiere", "Erlaubt, höchstens ein Tier pro Buchung und gegen Aufpreis. Die Bedingungen finden Sie in der Buchung."),
+            ("Kinder", "Gäste jeden Alters sind willkommen. Ein Kinderbett stellen wir auf Anfrage kostenlos bereit, je nach Verfügbarkeit."),
+            ("Hausregeln", "In allen Räumen gilt Rauchverbot. Die Nachtruhe dauert von 22:00 bis 6:00 Uhr. Partys und Veranstaltungen sind nicht erlaubt."),
         ],
         "loc_eyebrow": "Lage",
         "loc_title": "Alles Wichtige in der Nähe",

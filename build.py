@@ -72,6 +72,11 @@ def booking_link(lang):
     return 'href="#contact"'
 
 
+def address_line():
+    pc = CONFIG["postal_code"] + " " if CONFIG["postal_code"] else ""
+    return f'{CONFIG["street"]}, {pc}{CONFIG["locality"]}'
+
+
 def mapy_url():
     return f'https://mapy.cz/zakladni?x={CONFIG["lon"]}&y={CONFIG["lat"]}&z=16&source=coor&id={CONFIG["lon"]}%2C{CONFIG["lat"]}'
 
@@ -174,6 +179,12 @@ def render(lang):
         for title, items in t["amen_groups"]
     )
 
+    # --- praktické informace
+    info = "".join(
+        f'<div class="amen__group"><h3>{esc(title)}</h3><p>{esc(text)}</p></div>'
+        for title, text in t["info_items"]
+    )
+
     # --- lokalita
     def dl(rows):
         return "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in rows)
@@ -184,7 +195,7 @@ def render(lang):
 
     # --- kontakt
     contact_rows = [
-        (t["address_label"], esc(CONFIG["street"] + (", " + CONFIG["postal_code"] if CONFIG["postal_code"] else "") + ", " + CONFIG["locality"]))
+        (t["address_label"], esc(address_line()))
     ]
     if CONFIG["phone"]:
         tel = "".join(ch for ch in CONFIG["phone"] if ch.isdigit() or ch == "+")
@@ -323,6 +334,16 @@ def render(lang):
   </div>
 </section>
 
+<section class="section section--alt" id="info">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">{esc(t['info_eyebrow'])}</p>
+      <h2>{esc(t['info_title'])}</h2>
+    </div>
+    <div class="amen reveal">{info}</div>
+  </div>
+</section>
+
 <section class="section section--dark" id="location">
   <div class="wrap">
     <div class="section__head reveal">
@@ -398,7 +419,7 @@ def render(lang):
   <div class="wrap footer__inner">
     <a class="logo logo--light" href="#top" aria-label="{esc(CONFIG['name'])}">{LOGO_MARK}<span>{esc(CONFIG['name'])}</span></a>
     <div>
-      <p>{esc(CONFIG['street'])}, {esc(CONFIG['locality'])}</p>
+      <p>{esc(address_line())}</p>
       {operator}
     </div>
     <div class="lang lang--light" role="group" aria-label="Language">{lang_links}</div>
