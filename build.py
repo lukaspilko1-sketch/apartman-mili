@@ -12,7 +12,7 @@ import datetime
 import html
 from pathlib import Path
 
-from content import CONFIG, T, LANG_ORDER, HERO_PHOTO, GALLERY, LOCATION_PHOTO, PHOTOS_WATERMARKED
+from content import CONFIG, T, LANG_ORDER, HERO_PHOTO, GALLERY, LOCATION_PHOTO, PHOTOS_WATERMARKED, variant_widths
 
 ROOT = Path(__file__).parent
 YEAR = datetime.date.today().year
@@ -28,20 +28,45 @@ def page_href(src_lang, dst_lang):
     return rel(src_lang) + T[dst_lang]["path"] + "index.html"
 
 
-def img(lang, photo, cls="", eager=False):
-    """<img> s rozměry (kvůli CLS) a popisným alt textem v daném jazyce."""
+GALLERY_SIZES = "(min-width: 901px) 380px, 50vw"
+
+
+def srcsets(photo, r):
+    """(webp_srcset, jpg_srcset) pro fotku. Největší JPEG je originál, menší jsou name-<w>.jpg."""
+    stem = photo["file"].rsplit(".", 1)[0]
+    ws = variant_widths(photo["w"])
+    webp = ", ".join(f"{r}assets/img/{stem}-{w}.webp {w}w" for w in ws)
+    jpg = ", ".join(
+        f"{r}assets/img/{photo['file'] if w == photo['w'] else f'{stem}-{w}.jpg'} {w}w" for w in ws
+    )
+    return webp, jpg
+
+
+def img(lang, photo, cls="", eager=False, sizes="100vw"):
+    """<picture> (WebP + JPEG srcset) s rozměry (kvůli CLS) a popisným alt textem v daném jazyce."""
     r = rel(lang)
     loading = "eager" if eager else "lazy"
     prio = ' fetchpriority="high"' if eager else ""
     c = f' class="{cls}"' if cls else ""
+    webp, jpg = srcsets(photo, r)
     return (
-        f'<img{c} src="{r}assets/img/{photo["file"]}" width="{photo["w"]}" height="{photo["h"]}" '
-        f'alt="{esc(photo["alt"][lang])}" loading="{loading}" decoding="async"{prio}>'
+        f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+        f'<img{c} src="{r}assets/img/{photo["file"]}" srcset="{jpg}" sizes="{sizes}" '
+        f'width="{photo["w"]}" height="{photo["h"]}" '
+        f'alt="{esc(photo["alt"][lang])}" loading="{loading}" decoding="async"{prio}></picture>'
     )
 
 
-def booking_link(t):
+def booking_url(lang):
+    """Adresa rezervace pro daný jazyk (CONFIG["booking_url"] je řetězec nebo slovník {cs, pl, de})."""
     url = CONFIG["booking_url"]
+    if isinstance(url, dict):
+        return url.get(lang) or url.get("cs") or ""
+    return url
+
+
+def booking_link(lang):
+    url = booking_url(lang)
     if url:
         return f'href="{esc(url)}" target="_blank" rel="noopener"'
     return 'href="#contact"'
@@ -101,7 +126,7 @@ def json_ld(lang):
 def render(lang):
     t = T[lang]
     r = rel(lang)
-    book = booking_link(t)
+    book = booking_link(lang)
 
     # --- hlavička / navigace
     nav_items = "".join(
@@ -137,7 +162,7 @@ def render(lang):
         gal_items.append(
             '<li class="gallery__item">'
             f'<button type="button" class="gallery__btn" data-index="{i}">'
-            f'{img(lang, photo)}</button></li>'
+            f'{img(lang, photo, sizes=GALLERY_SIZES)}</button></li>'
         )
     gallery = "".join(gal_items)
 
@@ -172,8 +197,13 @@ def render(lang):
     contact_rows.append((t["gps_label"], esc(gps_text())))
     contact = "".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in contact_rows)
 
+    contact_cta = (
+        f'<p><a class="btn btn--primary" {book}>{esc(t["contact_cta"])} <span class="arrow" aria-hidden="true">→</span></a></p>'
+        if booking_url(lang) else ""
+    )
+
     book_missing = (
-        "" if CONFIG["booking_url"] else f'<p class="todo-note">{esc(t["book_missing"])}</p>'
+        "" if booking_url(lang) else f'<p class="todo-note">{esc(t["book_missing"])}</p>'
     )
 
     # --- hreflang / canonical / robots
@@ -192,6 +222,9 @@ def render(lang):
         ensure_ascii=False,
     )
 
+    hero_webp, _ = srcsets(HERO_PHOTO, r)
+    hero_preload = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{hero_webp}" imagesizes="100vw" fetchpriority="high">\n'
+
     operator = f'<p>{esc(CONFIG["operator"])}</p>' if CONFIG["operator"] else ""
 
     return f"""<!DOCTYPE html>
@@ -207,7 +240,7 @@ def render(lang):
 <meta property="og:title" content="{esc(t['meta_title'])}">
 <meta property="og:description" content="{esc(t['meta_desc'])}">
 <meta property="og:locale" content="{t['html_lang']}">
-{head_extra}<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+{head_extra}{hero_preload}<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{r}assets/css/style.css">
 <script type="application/ld+json">
 {json_ld(lang)}
@@ -297,7 +330,7 @@ def render(lang):
       <h2>{esc(t['loc_title'])}</h2>
       <p>{esc(t['loc_lead'])}</p>
     </div>
-    <figure class="loc__photo reveal">{img(lang, LOCATION_PHOTO)}</figure>
+    <figure class="loc__photo reveal">{img(lang, LOCATION_PHOTO, sizes='(min-width: 1200px) 1160px, 100vw')}</figure>
     <div class="loc reveal">
       <div>
         <h3>{esc(t['dist_title'])}</h3>
@@ -345,6 +378,7 @@ def render(lang):
       <p class="eyebrow">{esc(t['contact_eyebrow'])}</p>
       <h2>{esc(t['contact_title'])}</h2>
       <p>{esc(t['contact_lead'])}</p>
+      {contact_cta}
       <dl class="contact__list">{contact}</dl>
     </div>
     <div class="map reveal">
@@ -441,7 +475,7 @@ def main():
     # TODO přehled
     if not CONFIG["booking_url"]:
         warnings.append("booking_url: chybí odkaz na rezervační systém (tlačítka míří na #contact)")
-    if not CONFIG["email"] and not CONFIG["phone"]:
+    if not CONFIG["email"] and not CONFIG["phone"] and not CONFIG["booking_url"]:
         warnings.append("email/phone: chybí kontakt")
     if not CONFIG["site_url"]:
         warnings.append("site_url: chybí, nevzniká canonical/hreflang/sitemap")

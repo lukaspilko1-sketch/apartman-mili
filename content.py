@@ -11,8 +11,14 @@ Co chybí, je v CONFIG prázdné a v sestavení se vypíše jako TODO.
 # ---------------------------------------------------------------- KONFIGURACE
 CONFIG = {
     "name": "Apartmán Mili",
-    # TODO(majitel): odkaz na rezervační systém (jedna adresa pro všechna tlačítka "Rezervovat")
-    "booking_url": "",
+    # Rezervační systém: Booking.com (očištěno o sledovací parametry chal_t a force_referer).
+    # Jazykové varianty podle standardního vzoru Booking (.cs/.pl/.de.html).
+    # TODO(majitel): ověřit, že PL a DE varianta odkazu se otevře správně.
+    "booking_url": {
+        "cs": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.cs.html",
+        "pl": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.pl.html",
+        "de": "https://www.booking.com/hotel/cz/utulny-byt-v-jizerskych-horach.de.html",
+    },
     # TODO(majitel): kontakty. Prázdné údaje se na webu nezobrazí.
     "email": "",
     "phone": "",
@@ -39,6 +45,11 @@ ENABLED_LANGS = ["cs", "pl", "de"]
 # TODO(majitel): fotky mají VODOZNAK ceskehory.cz. Nahradit originály bez vodoznaku pod stejnými
 # názvy souborů (nic dalšího se měnit nemusí). Rozměry (w, h) případně upravit podle nových souborů.
 PHOTOS_WATERMARKED = False
+
+
+def variant_widths(w):
+    """Šířky zmenšených verzí fotky (srcset). Největší = originální soubor v assets/img/."""
+    return [v for v in (480, 800, 1200) if v < w] + [w]
 
 
 def _p(file, w, h, cs, pl, de):
@@ -70,9 +81,9 @@ GALLERY = [
        "Pokój dzienny z rozkładaną sofą, telewizorem i komodą",
        "Wohnraum mit Schlafsofa, Fernseher und Kommode"),
     _p("kuchyn.jpg", 1086, 1448,
-       "Kuchyň s varnou deskou, troubou a bílými skříňkami",
-       "Kuchnia z płytą grzewczą, piekarnikiem i białymi szafkami",
-       "Küche mit Kochfeld, Backofen und weißen Schränken"),
+       "Kuchyň s varnou deskou, troubou a krémovými skříňkami",
+       "Kuchnia z płytą grzewczą, piekarnikiem i kremowymi szafkami",
+       "Küche mit Kochfeld, Backofen und cremefarbenen Schränken"),
     _p("postel-dvoulozko.jpg", 1448, 1086,
        "Pokoj s manželskou postelí",
        "Pokój z łóżkiem małżeńskim",
@@ -212,12 +223,14 @@ T = {
         "summer_text": "Cyklostezka vede 100 metrů od domu. Na kole nebo pěšky se dostanete do Harrachova i na Jizerku.",
         "book_eyebrow": "Rezervace",
         "book_title": "Vyberte si termín",
-        "book_text": "Volné termíny, ceny a rezervaci najdete v našem rezervačním systému.",
-        "book_cta": "Otevřít rezervační systém",
+        "book_text": "Volné termíny, ceny a rezervaci najdete na Booking.com.",
+        "book_cta": "Rezervovat na Booking.com",
         "book_missing": "Odkaz na rezervační systém bude doplněn.",
         "contact_eyebrow": "Kontakt",
         "contact_title": "Máte dotaz?",
-        "contact_lead": "Rádi poradíme s termínem, příjezdem nebo pobytem se psem.",
+        # NÁVRH: ke schválení
+        "contact_lead": "Veškerá komunikace s ubytovatelem zatím probíhá přes Booking.com. Tam také zjistíte volné termíny a ceny, nebo ubytovateli napíšete dotaz.",
+        "contact_cta": "Napsat ubytovateli na Booking.com",
         "address_label": "Adresa",
         "email_label": "E-mail",
         "phone_label": "Telefon",
@@ -340,12 +353,14 @@ T = {
         "summer_text": "Ścieżka rowerowa biegnie 100 metrów od domu. Rowerem lub pieszo dotrzesz do Harrachova i na Jizerkę.",
         "book_eyebrow": "Rezerwacja",
         "book_title": "Wybierz termin",
-        "book_text": "Wolne terminy, ceny i rezerwację znajdziesz w naszym systemie rezerwacji.",
-        "book_cta": "Otwórz system rezerwacji",
+        "book_text": "Wolne terminy, ceny i rezerwację znajdziesz w serwisie Booking.com.",
+        "book_cta": "Zarezerwuj na Booking.com",
         "book_missing": "Link do systemu rezerwacji zostanie uzupełniony.",
         "contact_eyebrow": "Kontakt",
         "contact_title": "Masz pytanie?",
-        "contact_lead": "Chętnie doradzimy w sprawie terminu, dojazdu lub pobytu z psem.",
+        # NÁVRH: ke schválení (překlad z CS)
+        "contact_lead": "Cała komunikacja z gospodarzem odbywa się na razie przez Booking.com. Tam sprawdzisz też wolne terminy i ceny albo napiszesz do gospodarza.",
+        "contact_cta": "Napisz do gospodarza na Booking.com",
         "address_label": "Adres",
         "email_label": "E-mail",
         "phone_label": "Telefon",
@@ -468,12 +483,14 @@ T = {
         "summer_text": "Der Radweg verläuft 100 Meter vom Haus entfernt. Mit dem Rad oder zu Fuß erreichen Sie Harrachov und Jizerka.",
         "book_eyebrow": "Buchung",
         "book_title": "Termin wählen",
-        "book_text": "Freie Termine, Preise und die Buchung finden Sie in unserem Buchungssystem.",
-        "book_cta": "Buchungssystem öffnen",
+        "book_text": "Freie Termine, Preise und die Buchung finden Sie auf Booking.com.",
+        "book_cta": "Auf Booking.com buchen",
         "book_missing": "Der Link zum Buchungssystem wird ergänzt.",
         "contact_eyebrow": "Kontakt",
         "contact_title": "Haben Sie Fragen?",
-        "contact_lead": "Wir beraten Sie gern zu Termin, Anreise oder Aufenthalt mit Hund.",
+        # NÁVRH: ke schválení (překlad z CS)
+        "contact_lead": "Die gesamte Kommunikation mit dem Gastgeber läuft vorerst über Booking.com. Dort sehen Sie auch freie Termine und Preise oder schreiben dem Gastgeber eine Nachricht.",
+        "contact_cta": "Gastgeber auf Booking.com schreiben",
         "address_label": "Adresse",
         "email_label": "E-Mail",
         "phone_label": "Telefon",

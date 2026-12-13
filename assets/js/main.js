@@ -44,7 +44,7 @@
     function show(i) {
       current = (i + buttons.length) % buttons.length;
       var src = buttons[current].querySelector('img');
-      big.src = src.currentSrc || src.src;
+      big.src = src.src; /* plná velikost (src), ne zmenšená varianta ze srcset */
       big.alt = src.alt;
     }
     buttons.forEach(function (b, i) {

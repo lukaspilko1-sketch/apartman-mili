@@ -33,6 +33,7 @@ body {
   line-height: 1.65;
 }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 a { color: var(--copper-dark); text-underline-offset: 3px; }
 a:hover { color: var(--copper); }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 500; line-height: 1.15; margin: 0 0 .6em; text-wrap: balance; }
