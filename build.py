@@ -136,7 +136,7 @@ def render(lang):
     # --- hlavička / navigace
     nav_items = "".join(
         f'<li><a href="#{k}">{esc(t["nav"][k])}</a></li>'
-        for k in ("about", "gallery", "amenities", "location", "booking", "contact")
+        for k in ("about", "gallery", "amenities", "info", "location", "booking", "contact")
     )
     def lang_link(l):
         current = ' aria-current="true"' if l == lang else ""
