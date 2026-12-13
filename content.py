@@ -160,7 +160,7 @@ T = {
         # TODO(majitel): přistýlka z archivovaného inzerátu je pryč (Booking: přistýlky nejsou k dispozici). Ověřit.
         "sleep_note": "Apartmán je určen pro 4 hosty. Lůžkoviny jsou k dispozici.",
         "rooms_title": "Dispozice",
-        # TODO(majitel): dispozice. Booking uvádí 1 ložnici a 3 postele, fotky ukazují pokoj s manželskou postelí a zvlášť pokoj s jednolůžkem.
+        # Dispozice ponechána podle zadavatele (13. 12. 2026). Pozn.: Booking uvádí 1 ložnici a 3 postele, fotky ukazují pokoj s manželskou postelí a zvlášť pokoj s jednolůžkem.
         "rooms": ["Předsíň", "Obývací a ložnicový pokoj", "Kuchyně s jídelním stolem", "Koupelna se sprchovým koutem a WC"],
         "gallery_eyebrow": "Fotogalerie",
         "gallery_title": "Podívejte se dovnitř",
@@ -198,7 +198,7 @@ T = {
         "info_items": [
             ("Příjezd a odjezd", "Příjezd od 12:00, odjezd do 10:30. Čas příjezdu prosím oznamte předem."),
             ("Parkování", "Parkování zdarma přímo u domu, rezervace parkovacího místa není nutná."),
-            ("Domácí mazlíčci", "Povoleni, nejvýše jedno zvíře na rezervaci a za příplatek. Podmínky najdete v rezervaci."),
+            ("Domácí mazlíčci", "Povoleni, nejvýše jedno zvíře na rezervaci. Poplatek je 500 Kč za pobyt."),
             ("Děti", "Ubytovat se mohou hosté každého věku. Dětskou postýlku zdarma připravíme na vyžádání podle dostupnosti."),
             ("Pravidla v domě", "Ve všech prostorách je zakázáno kouřit. Noční klid je od 22:00 do 6:00. Večírky a akce nejsou povoleny."),
         ],
@@ -241,7 +241,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Máte dotaz?",
         # NÁVRH: ke schválení
-        "contact_lead": "Veškerá komunikace s ubytovatelem zatím probíhá přes Booking.com. Tam také zjistíte volné termíny a ceny, nebo ubytovateli napíšete dotaz.",
+        "contact_lead": "Veškerá komunikace s ubytovatelem probíhá přes Booking.com. Tam také zjistíte volné termíny a ceny, nebo ubytovateli napíšete dotaz.",
         "contact_cta": "Napsat ubytovateli na Booking.com",
         "address_label": "Adresa",
         "email_label": "E-mail",
@@ -339,7 +339,7 @@ T = {
         "info_items": [
             ("Przyjazd i wyjazd", "Zameldowanie od 12:00, wymeldowanie do 10:30. Prosimy o wcześniejsze podanie godziny przyjazdu."),
             ("Parking", "Bezpłatny parking tuż przy domu, rezerwacja miejsca nie jest potrzebna."),
-            ("Zwierzęta domowe", "Dozwolone, najwyżej jedno zwierzę na rezerwację i za dodatkową opłatą. Warunki znajdziesz w rezerwacji."),
+            ("Zwierzęta domowe", "Dozwolone, najwyżej jedno zwierzę na rezerwację. Opłata wynosi 500 CZK za pobyt."),
             ("Dzieci", "Mogą zatrzymać się goście w każdym wieku. Łóżeczko dziecięce zapewniamy bezpłatnie na życzenie, w zależności od dostępności."),
             ("Zasady w domu", "We wszystkich pomieszczeniach obowiązuje zakaz palenia. Cisza nocna trwa od 22:00 do 6:00. Imprezy i wydarzenia są niedozwolone."),
         ],
@@ -382,7 +382,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Masz pytanie?",
         # NÁVRH: ke schválení (překlad z CS)
-        "contact_lead": "Cała komunikacja z gospodarzem odbywa się na razie przez Booking.com. Tam sprawdzisz też wolne terminy i ceny albo napiszesz do gospodarza.",
+        "contact_lead": "Cała komunikacja z gospodarzem odbywa się przez Booking.com. Tam sprawdzisz też wolne terminy i ceny albo napiszesz do gospodarza.",
         "contact_cta": "Napisz do gospodarza na Booking.com",
         "address_label": "Adres",
         "email_label": "E-mail",
@@ -480,7 +480,7 @@ T = {
         "info_items": [
             ("An- und Abreise", "Check-in ab 12:00 Uhr, Check-out bis 10:30 Uhr. Bitte teilen Sie uns Ihre Ankunftszeit im Voraus mit."),
             ("Parken", "Kostenloser Parkplatz direkt am Haus, eine Reservierung des Stellplatzes ist nicht nötig."),
-            ("Haustiere", "Erlaubt, höchstens ein Tier pro Buchung und gegen Aufpreis. Die Bedingungen finden Sie in der Buchung."),
+            ("Haustiere", "Erlaubt, höchstens ein Tier pro Buchung. Die Gebühr beträgt 500 CZK pro Aufenthalt."),
             ("Kinder", "Gäste jeden Alters sind willkommen. Ein Kinderbett stellen wir auf Anfrage kostenlos bereit, je nach Verfügbarkeit."),
             ("Hausregeln", "In allen Räumen gilt Rauchverbot. Die Nachtruhe dauert von 22:00 bis 6:00 Uhr. Partys und Veranstaltungen sind nicht erlaubt."),
         ],
@@ -523,7 +523,7 @@ T = {
         "contact_eyebrow": "Kontakt",
         "contact_title": "Haben Sie Fragen?",
         # NÁVRH: ke schválení (překlad z CS)
-        "contact_lead": "Die gesamte Kommunikation mit dem Gastgeber läuft vorerst über Booking.com. Dort sehen Sie auch freie Termine und Preise oder schreiben dem Gastgeber eine Nachricht.",
+        "contact_lead": "Die gesamte Kommunikation mit dem Gastgeber läuft über Booking.com. Dort sehen Sie auch freie Termine und Preise oder schreiben dem Gastgeber eine Nachricht.",
         "contact_cta": "Gastgeber auf Booking.com schreiben",
         "address_label": "Adresse",
         "email_label": "E-Mail",
