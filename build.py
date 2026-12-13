@@ -476,23 +476,23 @@ def main():
     for lang in LANG_ORDER:
         out = ROOT / T[lang]["path"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render(lang), encoding="utf-8")
+        out.write_text(render(lang), encoding="utf-8", newline="\n")
         print("OK ", out.relative_to(ROOT))
 
     (ROOT / "assets").mkdir(exist_ok=True)
-    (ROOT / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    (ROOT / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8", newline="\n")
 
     # robots.txt a sitemap
     if CONFIG["indexing"] and CONFIG["site_url"]:
         base = CONFIG["site_url"].rstrip("/") + "/"
-        (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+        (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8", newline="\n")
         urls = "".join(f"<url><loc>{base}{T[l]['path']}</loc></url>" for l in LANG_ORDER)
         (ROOT / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
-            encoding="utf-8",
+            encoding="utf-8", newline="\n",
         )
     else:
-        (ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        (ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8", newline="\n")
 
     # TODO přehled
     if not CONFIG["booking_url"]:
