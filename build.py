@@ -14,6 +14,8 @@ from pathlib import Path
 
 from content import CONFIG, T, LANG_ORDER, HERO_PHOTO, GALLERY, LOCATION_PHOTO, PHOTOS_WATERMARKED, variant_widths
 
+OG_IMAGE = "og-image.jpg"  # 1200×630, vyrábí tools/optimize_images.py
+OG_LOCALE = {"cs": "cs_CZ", "pl": "pl_PL", "de": "de_DE", "en": "en_GB"}
 ROOT = Path(__file__).parent
 YEAR = datetime.date.today().year
 esc = html.escape
@@ -112,6 +114,9 @@ def json_ld(lang):
         },
         "geo": {"@type": "GeoCoordinates", "latitude": CONFIG["lat"], "longitude": CONFIG["lon"]},
         "hasMap": google_url(),
+        "checkinTime": "12:00",
+        "checkoutTime": "10:30",
+        "petsAllowed": True,
         "amenityFeature": [
             {"@type": "LocationFeatureSpecification", "name": n, "value": True}
             for n in ("Wi-Fi", "TV", "Parking")
@@ -125,6 +130,7 @@ def json_ld(lang):
         data["telephone"] = CONFIG["phone"]
     if CONFIG["site_url"]:
         data["url"] = CONFIG["site_url"].rstrip("/") + "/" + t["path"]
+        data["image"] = CONFIG["site_url"].rstrip("/") + "/assets/img/" + OG_IMAGE
     return json.dumps(data, ensure_ascii=False, indent=2)
 
 
@@ -219,6 +225,9 @@ def render(lang):
 
     # --- hreflang / canonical / robots
     head_extra = ""
+    og_alt_locales = "".join(
+        f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">\n' for l in LANG_ORDER if l != lang
+    )
     if CONFIG["site_url"]:
         base = CONFIG["site_url"].rstrip("/") + "/"
         head_extra += f'<link rel="canonical" href="{base}{t["path"]}">\n'
@@ -226,6 +235,13 @@ def render(lang):
             head_extra += f'<link rel="alternate" hreflang="{T[l]["html_lang"]}" href="{base}{T[l]["path"]}">\n'
         head_extra += f'<link rel="alternate" hreflang="x-default" href="{base}">\n'
         head_extra += f'<meta property="og:url" content="{base}{t["path"]}">\n'
+        og_img = f"{base}assets/img/{OG_IMAGE}"
+        head_extra += (
+            f'<meta property="og:image" content="{og_img}">\n'
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{esc(HERO_PHOTO["alt"][lang])}">\n'
+            f'<meta name="twitter:image" content="{og_img}">\n'
+        )
     robots = "index, follow" if CONFIG["indexing"] else "noindex, nofollow"
 
     fallbacks = json.dumps(
@@ -250,7 +266,11 @@ def render(lang):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(t['meta_title'])}">
 <meta property="og:description" content="{esc(t['meta_desc'])}">
-<meta property="og:locale" content="{t['html_lang']}">
+<meta property="og:site_name" content="{esc(CONFIG['name'])}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+{og_alt_locales}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(t['meta_title'])}">
+<meta name="twitter:description" content="{esc(t['meta_desc'])}">
 {head_extra}{hero_preload}<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{r}assets/css/style.css">
 <script type="application/ld+json">

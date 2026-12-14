@@ -29,3 +29,11 @@ for name, src in SOURCES.items():
         v.save(jpg, quality=82, optimize=True, progressive=True)
         v.save(OUT / f"{name}-{w}.webp", quality=78, method=6)
     print(name, full_w, variant_widths(full_w))
+
+# OG obrázek pro sdílení (1200×630) z hero fotky (x2), výřez podle object-position hera (50 % 40 %)
+og = ImageOps.exif_transpose(Image.open(ROOT / "podklady" / "x2.jpg")).convert("RGB")
+og = og.resize((1200, round(og.height * 1200 / og.width)), Image.LANCZOS)
+top = round((og.height - 630) * 0.4)
+og.crop((0, top, 1200, top + 630)).save(OUT / "og-image.jpg", quality=84, optimize=True, progressive=True)
+print("og-image.jpg 1200x630")
+
