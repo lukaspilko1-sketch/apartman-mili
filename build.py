@@ -284,6 +284,7 @@ def render(lang):
 <meta name="twitter:title" content="{esc(t['meta_title'])}">
 <meta name="twitter:description" content="{esc(t['meta_desc'])}">
 {head_extra}{hero_preload}<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="{r}assets/css/style.css">
 <script type="application/ld+json">
 {json_ld(lang)}
@@ -469,7 +470,6 @@ def render(lang):
   <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="{esc(t['next'])}">›</button>
 </dialog>
 
-<script>document.documentElement.classList.add('js');</script>
 <script src="{r}assets/js/main.js" defer></script>
 </body>
 </html>

@@ -149,6 +149,18 @@ ul { margin: 0; padding: 0; }
 
 @media (max-width: 900px) { .header__cta { display: none; } }
 
+/* Bez JavaScriptu (třída "js" se nastavuje inline skriptem v <head>): tlačítko Menu nic nedělá,
+   proto na úzkých displejích zůstane navigace (včetně jazyků) jako obyčejný seznam odkazů pod logem. */
+@media (max-width: 1180px) {
+  html:not(.js) .menu-btn { display: none; }
+  html:not(.js) .header { position: static; }
+  html:not(.js) .header__inner { flex-wrap: wrap; height: auto; min-height: var(--header-h); }
+  html:not(.js) .nav {
+    display: block; position: static; order: 3; flex: 1 0 100%; margin-left: 0;
+    border-bottom: 0; padding: 0 0 .75rem;
+  }
+}
+
 @media (max-width: 480px) {
   .header__inner { gap: .5rem; }
   .header__tools { gap: .4rem; }

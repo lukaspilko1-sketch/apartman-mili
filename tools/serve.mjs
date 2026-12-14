@@ -10,7 +10,8 @@ const TYPES = {
   '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json',
 };
 
-export function startServer(root) {
+export function startServer(rootDir) {
+  const root = path.resolve(rootDir);
   const server = http.createServer(async (req, res) => {
     try {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
