@@ -1,27 +1,27 @@
 # SUPERPROMPT – web Apartmán Mili (Kořenov)
 
-> Zadání pro Claude Code. Verze 2.0 · 15. 11. 2026 · připravil Lukáš (webmaster) s Claude.
-> Vychází z původního zadání pro ideTone.cz (záloha v `podklady/SUPERPROMPT-idetone-original.md`, jen pro inspiraci postupu, obsah z něj se nepřebírá).
+> Zadání a pracovní pravidla pro Claude Code. **Verze 3.0 · 14. 12. 2026** · Lukáš (webmaster) s Claude.
+> Stav: fáze F0–F4 hotové, web běží ostře na https://www.apartmankorenov.cz. Zbývá F5 (dokumentace, Search Console) a otevřené body v kapitole 11.
 
 ---
 
 ## 0. Než začneš
 
-1. Projdi `content.py` (texty, konfigurace), `build.py` (generátor), `assets/css/style.css`, `assets/js/main.js` a vygenerované `index.html`, `pl/index.html`, `de/index.html`. Verze 0.1 už existuje a funguje, **navazuj na ni, nepřepisuj ji od nuly**.
-2. Pracuj po fázích (kapitola 10). Na konci každé fáze se zastav, ukaž screenshoty (390 / 768 / 1440 px, všechny 3 jazyky) a počkej na schválení.
-3. **Nic si nevymýšlej.** Ceny, kontakty, vzdálenosti, vybavení a pravidla ber jen z podkladů (kapitola 3). Co chybí, nech prázdné v `CONFIG` nebo označ `TODO(majitel): …` a zapiš do seznamu otevřených bodů (kapitola 11).
-4. Komunikuj se mnou česky, stručně, kroky číslované.
+1. Přečti `CLAUDE.md` (příkazy, struktura, aktuální rozhodnutí), pak `content.py` (texty, konfigurace), `build.py` (generátor), `assets/css/style.css`, `assets/js/main.js`. Vygenerované `index.html`, `pl/index.html`, `de/index.html`, `robots.txt` a `sitemap.xml` se **needitují ručně**.
+2. Web je živý a indexovatelný. Každou změnu proto ověř (`python build.py`, `npm run qa`) a pushuj až po schválení Lukášem.
+3. **Nic si nevymýšlej.** Ceny, kontakty, vzdálenosti, vybavení a pravidla ber jen z podkladů (kapitola 3). Co chybí, nech prázdné v `CONFIG` nebo označ `TODO(majitel): …` a zapiš do kapitoly 11. Věty, které nejsou v podkladech, mají komentář `NÁVRH: ke schválení`.
+4. Komunikuj česky, stručně, kroky číslované. Na konci práce: co je hotové, co jsi rozhodl sám a proč, otázky.
 
 ---
 
 ## 1. Kontext a cíl
 
-**Apartmán Mili** je 1+1 apartmán (32 m²) v Kořenově v Jizerských horách, který pronajímají známí. Hosté jsou z **Česka, Polska a Německa**.
+**Apartmán Mili** je 1+1 apartmán (32 m²) v přízemí domu „Beruška“ v Kořenově v Jizerských horách, který pronajímají známí. Hosté jsou z **Česka, Polska a Německa**.
 
-- **Cíl webu:** hosté si během pár vteřin udělají představu o apartmánu a lokalitě a **přejdou do rezervačního systému** (primární akce na každé stránce: „Rezervovat termín“). Web sám rezervace nepřijímá a neukazuje ceny, ty jsou v rezervačním systému.
-- **Cílové skupiny:** páry, rodiny s dětmi, cyklisté, běžkaři a lyžaři, pěší turisté, majitelé psů (po domluvě). Většina návštěv bude z mobilu.
-- **Tón:** klidný, přátelský, věcný. Vykání. Žádné superlativy („nejlepší“, „dokonalý“), žádné klišé o „oáze klidu“.
-- **Kdo web spravuje:** Lukáš (webmaster). Texty a konfigurace se mění v `content.py`, web se přegeneruje příkazem `python3 build.py`.
+- **Cíl webu:** hosté si během pár vteřin udělají představu o apartmánu a lokalitě a **přejdou na Booking.com** (primární akce: „Rezervovat termín“). Web sám rezervace nepřijímá a neukazuje ceny.
+- **Cílové skupiny:** páry, rodiny s dětmi, cyklisté, běžkaři a lyžaři, pěší turisté, majitelé psů (povoleni, poplatek 500 Kč za pobyt, max. 1 zvíře). Většina návštěv z mobilu.
+- **Tón:** klidný, přátelský, věcný. **Vykání ve všech jazycích** (CS vy, PL „Państwo“, DE Sie). Žádné superlativy, žádná klišé o „oáze klidu“.
+- **Kdo web spravuje:** Lukáš. Texty a konfigurace se mění v `content.py`, web se přegeneruje příkazem `python build.py` (na Windows `python`, ne `python3`).
 
 ---
 
@@ -29,40 +29,45 @@
 
 | Oblast | Řešení |
 |---|---|
-| Stack | **Čistě statické HTML/CSS/JS bez frameworku.** Tři jazykové verze generuje `build.py` z jednoho zdroje (`content.py`). Důvod: web má jednu stránku na jazyk, žádný CMS není potřeba. Když později vznikne potřeba admin panelu nebo mnoha stránek, zvaž migraci na Astro (viz původní zadání ideTone) a navrhni mi ji, neprováděj ji sám. |
-| Jazyky | CS (kořen), PL (`/pl/`), DE (`/de/`). Přepínač v hlavičce a v patičce. **Bez automatického přesměrování podle jazyka prohlížeče** (škodí SEO i uživatelům). **Angličtina přijde později a architektura s ní počítá:** doplnit `T["en"]` (stejné klíče jako CS, včetně `alt` u fotek) a přidat `"en"` do `ENABLED_LANGS` v `content.py`. `build.py` hlídá úplnost překladů a vygeneruje `/en/`, hreflang i přepínač. Při návrhu nových prvků počítej se 4 jazyky (např. šířka přepínače v hlavičce na 320 px). |
-| Styly | Vlastní CSS s custom properties (`:root` v `style.css`). Žádný Tailwind ani UI kit. |
-| JavaScript | Minimum, vanilla: menu, lightbox galerie, odkrývání sekcí. Web musí fungovat i bez JS. |
-| Písma | Teď systémový stack (serif nadpisy, system-ui text). Pokud přidáš webfont, **jen self-hosting** (`@fontsource` nebo vlastní woff2), `font-display: swap`. **Žádné Google Fonts CDN** (GDPR, hlavně kvůli německým návštěvníkům). |
-| Hosting | **GitHub Pages**, nejdřív testovací provoz na `https://<uzivatel>.github.io/<repo>/`. Cesty jsou relativní (`assets/…`, `../`), takže podsložka nevadí. Testovací verze má `noindex` (řízeno `CONFIG["indexing"]`). |
-| Kvalita | `python3 build.py` musí běžet bez chyb, Playwright pro screenshoty a základní testy, Prettier pro CSS/JS. |
-| Git | Složka `apartman-mili` zatím není git repozitář. Na začátku mi řekni, jestli ho založit tady, nebo zda je nadřazená složka `Weby` repo s `.gitignore` (nic sám neměň). Commity malé, česky: `feat:`, `fix:`, `content:`, `style:`. |
+| Stack | **Čistě statické HTML/CSS/JS bez frameworku.** Tři jazykové verze generuje `build.py` z jednoho zdroje (`content.py`). Migraci na Astro nebo jiný framework jen navrhni, neprováděj ji sám. |
+| Jazyky | CS (kořen), PL (`/pl/`), DE (`/de/`). Přepínač v hlavičce, v navigaci i v patičce, odkazy míří na **kanonické adresy** (`/pl/`, `/de/`, `/`). **Bez automatického přesměrování podle jazyka prohlížeče.** **Angličtina později (zatím ne):** doplnit `T["en"]` (stejné klíče, včetně `alt` u fotek) a `"en"` do `ENABLED_LANGS`. `build.py` hlídá úplnost překladů a vygeneruje `/en/`, hreflang i přepínač. Počítej se 4 jazyky (šířka přepínače na 320 px). |
+| Styly | Vlastní CSS s custom properties (`:root`). Žádný Tailwind ani UI kit. |
+| JavaScript | Minimum, vanilla: menu, lightbox galerie, odkrývání sekcí. **Web musí fungovat i bez JS** (třída `js` na `<html>` se nastavuje inline skriptem v `<head>`; bez ní je navigace statický seznam). |
+| Písma | Systémový stack (serif nadpisy, system-ui text). Webfont jen self-hosting, **žádné Google Fonts CDN**. |
+| Hosting | **GitHub Pages**, „Deploy from a branch“, větev `main`, složka `/ (root)`. Soubor `CNAME` v kořeni obsahuje `www.apartmankorenov.cz` (build ho nesmí smazat). **Pages jsou veřejně dostupné i z privátního repa, `noindex` jen žádá vyhledávače, aby stránku neindexovaly.** |
+| Doména | `apartmankorenov.cz` u Českého hostingu. DNS: `www` CNAME → `lukaspilko1-sketch.github.io`; holá doména 4× A (185.199.108–111.153) a 4× AAAA (2606:50c0:8000–8003::153) na GitHub Pages. Primární adresa je **`https://www.apartmankorenov.cz`**, holá doména i `http` přesměrovávají 301. HTTPS (Enforce HTTPS) je zapnuté. Podrobný návod do `docs/SPRAVA.md` (F5). |
+| Kvalita | `python build.py` bez chyb, `npm run qa` (Playwright, axe-core, Lighthouse, report v `docs/QA-F4.md`), `npm run screenshots`. Lokální náhled **přes server** (`python -m http.server 8000`, nebo `tools/serve.mjs`), ne přes `file://` (odkazy na složky by nefungovaly). |
+| Git | Vlastní repo `origin` = https://github.com/lukaspilko1-sketch/apartman-mili.git, větev `main`. Commity po logických celcích, malé, česky (`feat:`, `fix:`, `content:`, `style:`, `chore:`, `docs:`, `test:`). **Push až po schválení Lukášem.** `.gitattributes` vynucuje LF (`* text=auto eol=lf`, obrázky binary), `build.py` zapisuje soubory s `newline="\n"`. Po rebuildu se nesmí změnit `git status`. Správu repa (viditelnost, obsah `podklady/`) řeší Lukáš sám. |
 
 ---
 
 ## 3. Zdroje pravdy o apartmánu
 
-Jediný dosavadní zdroj je inzerát na ceskehory.cz (https://www.ceskehory.cz/ubytovani/apartman-mili-korenov.html). **Inzerát je označen jako archivovaný a může být neaktuální**, všechny údaje proto ověř s majiteli (`TODO(majitel)`).
+Zdroje: archivovaný inzerát na ceskehory.cz (může být neaktuální) a **nabídka na Booking.com** (stav k 13. 12. 2026), kterou Lukáš s majiteli odsouhlasil.
 
-| Údaj | Hodnota z inzerátu | Poznámka |
+| Údaj | Hodnota | Poznámka |
 |---|---|---|
 | Typ, plocha | 1+1, 32 m², přízemí, dům „Beruška“ | |
-| Adresa, GPS | Kořenov 659; 50.761286 N, 15.384355 E | PSČ chybí |
-| Lůžka | 1 manželská postel, 1 samostatné lůžko, 1 rozkládací pohovka, 1 přistýlka | **Počet hostů: 4** (potvrzeno zadavatelem 15. 11. 2026) |
-| Dispozice | předsíň, koupelna (sprchový kout, WC), kuchyně s jídelním stolem, obývací/ložnicový pokoj | **Pozor:** fotky ukazují obývák s pohovkou, pokoj s manželskou postelí a zvlášť pokoj s jednolůžkem, což neodpovídá „1+1“. `TODO(majitel)`: ověřit skutečnou dispozici a podle ní upravit „Spaní“ a „Dispozice“ v `content.py` |
-| Kuchyň | sporák s troubou, mikrovlnka, myčka, lednice, rychlovarná konvice, kompletní nádobí | |
+| Adresa, GPS | Kořenov 659, 468 49 Kořenov; 50.761286 N, 15.384355 E | |
+| Počet hostů | **4** | potvrzeno |
+| Lůžka | 1 manželská postel, 1 samostatné lůžko, 1 rozkládací pohovka | přistýlka z inzerátu odstraněna (Booking: nejsou k dispozici), `TODO(majitel)` ověřit |
+| Dispozice | předsíň, obývací a ložnicový pokoj, kuchyně s jídelním stolem, koupelna se sprchovým koutem a WC | **potvrzeno Lukášem 14. 12., text neměnit** |
+| Kuchyň | sporák s troubou, mikrovlnka, myčka, lednice, rychlovarná konvice, kávovar, toustovač, kompletní nádobí | |
 | Ostatní | Wi-Fi, TV, ložní prádlo, ručníky, fén, sušák na obuv, parkování zdarma u domu, ohniště | |
-| Pravidla | domácí mazlíčci po domluvě; vhodné pro rodiny a cyklisty; bez stravy | |
+| Příjezd a odjezd | příjezd od 12:00, odjezd do 10:30 | schváleno (Booking) |
+| Mazlíčci | povoleni, max. 1 zvíře, 500 Kč za pobyt | schváleno (Booking); všude stejně (pruh faktů, vybavení, sekce Informace) |
+| Děti | všech věcí, dětská postýlka zdarma na vyžádání | schváleno (Booking) |
+| Pravidla v domě | zákaz kouření, noční klid 22:00–6:00, žádné večírky | schváleno (Booking) |
 | Vzdálenosti | cyklostezka 100 m, běžecké tratě 1 km, vleky 1,4 km, COOP 900 m, restaurace 900 m, bus 300 m, nádraží Kořenov 2 km | orientační |
 | Výlety | Harrachov 5 km, Jizerka 6 km, Rejdice (areál) 7 km, Rokytnice n. J. (areál) 11 km | |
-| Příjezd | silnice č. 10 směr Harrachov, pak 300 m po udržované cestě; přímý autobus z Prahy (Černý Most) | |
-| **Chybí** | ceny, kontakt (telefon, e-mail), odkaz na rezervační systém, PSČ, provozovatel (jméno/IČO), pravidla příjezdu/odjezdu, storno podmínky | `CONFIG` + `TODO(majitel)` |
+| Příjezd autem | silnice č. 10 směr Harrachov, pak 300 m po udržované cestě; přímý autobus z Prahy (Černý Most) | |
+| **Chybí** | kontakt (telefon, e-mail), provozovatel (jméno/IČO), storno podmínky | kontakt je **záměrně jen přes Booking.com** |
 
-Texty, které nejsou v inzerátu (např. věty o atmosféře), označ v kódu komentářem `NÁVRH: ke schválení`.
+Ceny web neukazuje (jsou na Booking.com).
 
 ---
 
-## 4. Vizuální směr (verze 0.1)
+## 4. Vizuální směr
 
 **Horský domov, ne hotel:** tmavá smrková zeleň, teplá březová/krémová, měděný akcent pro akce. Klidné, vzdušné, čitelné na mobilu.
 
@@ -73,115 +78,96 @@ Texty, které nejsou v inzerátu (např. věty o atmosféře), označ v kódu ko
 | `--birch` | `#f1ede3` | Alternativní plochy, pruh faktů |
 | `--ink` | `#1d2623` | Text |
 | `--muted` | `#55625a` | Sekundární text |
-| `--copper` / `--copper-dark` | `#a5552a` / `#8a4521` | Tlačítka „Rezervovat“, drobné akcenty (kontrast s bílým textem ≥ 4,5:1) |
+| `--copper` / `--copper-dark` | `#a5552a` / `#8a4521` | Tlačítka „Rezervovat“, akcenty (kontrast s bílým textem ≥ 4,5:1) |
 | `--sand`, `--line` | `#d9c7a6`, `#ddd5c4` | Placeholdery, linky |
 
-- Hero: velká fotka přes celou šířku, tmavý přechod jen pro čitelnost textu, jedna primární a jedna sekundární akce.
-- Nadpisy serif, text bez patek. Zaoblení minimální (3–4 px), žádné stíny u každého bloku.
-- Pohyb jen dvakrát: jemné odkrytí sekcí při scrollu a posun šipky na tlačítku. Vše vypnuté při `prefers-reduced-motion`.
-- Bez emoji a ikon v kolečkách, žádné stock obrázky ani AI generované fotky apartmánu.
-- Logo je zatím textové + znak hory (inline SVG). Majitelé mohou dodat vlastní, výměna = přepsání `LOGO_MARK` v `build.py` a `favicon.svg`.
+- Hero: fotka přes celou šířku s **tmavším přechodem** (záměr Lukáše, aby vynikl nadpis a text), jedna primární a jedna sekundární akce.
+- Nadpisy serif, text bez patek. Zaoblení 3–4 px, žádné stíny u každého bloku.
+- Pohyb jen jemný (odkrytí sekcí, šipka na tlačítku), vypnutý při `prefers-reduced-motion`.
+- Bez emoji, bez stock ani AI generovaných fotek apartmánu. Logo je textové + znak hory (inline SVG, `LOGO_MARK` v `build.py`, `favicon.svg`).
 
 ---
 
 ## 5. Obsah a jazyky
 
-Struktura jedné stránky (kotvy): Hero → Fakta → **O apartmánu** (`#about`) → **Fotogalerie** (`#gallery`) → **Vybavení** (`#amenities`) → **Lokalita** (`#location`, vzdálenosti, příjezd, zima/léto) → **Rezervace** (`#booking`) → **Kontakt** (`#contact`, adresa, mapové odkazy).
+Struktura jedné stránky (kotvy): Hero → Fakta → **O apartmánu** (`#about`) → **Fotogalerie** (`#gallery`) → **Vybavení** (`#amenities`) → **Informace** (`#info`, „Před příjezdem“) → **Lokalita** (`#location`) → **Rezervace** (`#booking`) → **Kontakt** (`#contact`).
 
-- Texty všech jazyků jsou v `content.py` pod klíči `cs`, `pl`, `de`. Nový klíč vždy přidej do všech jazyků (build to hlídá).
-- **Polštinu a němčinu před spuštěním projde rodilý mluvčí** (`TODO(majitel)`). Do té doby ber překlady jako pracovní. Při změnách CS ukaž, co je třeba upravit v PL a DE.
-- Kontrola terminologie: česká místní jména beze změny (Kořenov, Harrachov, Jizerka); Jizerské hory = PL *Góry Izerskie*, DE *Isergebirge*.
-- Údaje v PL/DE nesmí obsahovat nic, co není v CS (žádné „vylepšování“ faktů při překladu).
-- Ceny a měny: web ceny neukazuje. Pokud o to majitelé požádají, ukládej ceny jako čísla a formátuj přes `Intl.NumberFormat` podle jazyka (CZK / PLN / EUR) a vždy uveď, odkud jsou a k jakému datu.
-- Hlavní tlačítko, kontakt a patička se renderují jen z vyplněných údajů v `CONFIG` (prázdné se nezobrazí).
+- Texty všech jazyků jsou v `content.py` pod klíči `cs`, `pl`, `de`. Nový klíč vždy do všech jazyků (build to hlídá). Při změně CS ukaž, co je třeba upravit v PL a DE.
+- **PL a DE zatím neprošly rodilým mluvčím** (indexované pracovní překlady, komentáře `NÁVRH … (překlad z CS)`). Údaje v PL/DE nesmí obsahovat nic, co není v CS.
+- Terminologie: česká místní jména beze změny; Jizerské hory = PL *Góry Izerskie*, DE *Isergebirge*.
+- Měna: „500 Kč (CZK)“ bez přepočtu na zloté nebo eura.
+- Kontakt, provozovatel a patička se renderují jen z vyplněných údajů v `CONFIG`.
 
 ---
 
 ## 6. Rezervační systém
 
-- **Jedna adresa** v `CONFIG["booking_url"]`, kterou používají všechna tlačítka (hlavička, hero, sticky lišta na mobilu, sekce Rezervace). Otevírá se v nové záložce (`rel="noopener"`).
-- `TODO(majitel)`: **který systém to bude** (vlastní, Smoobu, Beds24, Previo, Booking/Airbnb apod.) a zda umí:
-  - předvyplnit jazyk (pak v `build.py` doplň odkaz pro každý jazyk zvlášť: `booking_url` jako slovník `{cs, pl, de}`),
-  - předvyplnit termín nebo UTM parametry (`utm_source=web`) pro měření.
-- Dokud odkaz chybí, tlačítka míří na `#contact` a v sekci Rezervace je viditelná poznámka. Před spuštěním musí zmizet.
+- **Booking.com.** `CONFIG["booking_url"]` je slovník `{cs, pl, de}` (PL a DE s jazykovými parametry od Lukáše). Všechna tlačítka (hlavička, hero, sticky lišta, sekce Rezervace, kontakt) používají tuto adresu, otevírají se v nové záložce (`rel="noopener"`). Odkazy ručně ověřeny 14. 12. 2026.
+- Nabídka se na Booking.com jmenuje **„Útulný byt v Jizerských horách“**, web „Apartmán Mili“. V sekci Rezervace je věta s tímto názvem (`book_name_note`).
+- Booking.com odpovídá robotům HTTP 202 (ochrana), automatický test to hlásí jako varování, ne chybu.
+- Kontakt zatím jen přes Booking.com („Napsat ubytovateli na Booking.com“). Případný vlastní e-mail/telefon později doplnit do `CONFIG`.
 
 ---
 
 ## 7. Fotky
 
-- **Stav:** ve webu je 11 fotek z inzerátu na ceskehory.cz (originály ve `podklady/x1.jpg`–`x11.jpg`, 1024 px, **s vodoznakem ceskehory.cz**). Jsou zkopírované do `assets/img/` pod popisnými názvy a zapojené v `content.py` (`HERO_PHOTO`, `LOCATION_PHOTO`, `GALLERY`, včetně alt textů v CS/PL/DE a rozměrů):
-
-  | Soubor | Z | Obsah |
-  |---|---|---|
-  | `hero-okoli.jpg` | x2 | dům a hory z ptačí perspektivy (hero) |
-  | `okoli.jpg` | x3 | údolí s domem (sekce Lokalita) |
-  | `dum.jpg` | x1 | dům s parkovištěm |
-  | `obyvak.jpg` | x4 | obývací pokoj s pohovkou |
-  | `kuchyn.jpg`, `kuchyn-roh.jpg` | x5, x7 | kuchyně, kuchyňský kout |
-  | `jidelni-stul.jpg` | x6 | jídelní stůl u okna |
-  | `predsin.jpg` | x8 | předsíň |
-  | `postel-dvoulozko.jpg`, `postel-jednolozko.jpg` | x9, x10 | pokoje s lůžky |
-  | `koupelna.jpg` | x11 | koupelna |
-
-- **Až dorazí fotky bez vodoznaku:** přepiš soubory v `assets/img/` pod **stejnými názvy**, případně uprav `w`/`h` v `content.py`, nastav `PHOTOS_WATERMARKED = False` a přegeneruj. Dokud je vodoznak, web není na ostré spuštění.
-- **Autorská práva:** fotky patří majitelům apartmánu. Fotky okolí od jiných uživatelů ceskehory.cz (kaple Tesařov) **nepoužívej** bez souhlasu autorů.
-- Při výměně za originály udělej:
-  1. zkontroluj výběr a pořadí galerie (galerie je mozaika bez ořezu, hero je ořezaný přes `object-position`),
-  2. překontroluj alt texty podle toho, co je na nových fotkách,
-  3. vyrob `srcset` verze (např. 640 / 1024 / 1600 px, WebP + JPEG, dostupný je ImageMagick `convert`), zachovej `width`/`height` kvůli CLS,
-  4. hero obrázek preloaduj, ostatní `loading="lazy"` (už je).
-- Pro sezónní atmosféru (zima/léto) navrhni, jaké fotky chybí (např. exteriér domu, výhled, vybavení kuchyně, okolí v zimě a v létě), a zapiš je do otevřených bodů.
+- Ve webu jsou **fotky majitelů bez vodoznaku**, souhlas s jejich zveřejněním je potvrzen. Soubory v `assets/img/` (hero, okolí, dům, obývák, kuchyně, jídelní stůl, předsíň, postele, koupelna). Varianty (`srcset`, WebP + JPEG, 480/800/1200 + plná šířka) vyrábí `python tools/optimize_images.py` z originálů `podklady/x1–x11.jpg`. Hero se preloaduje, ostatní `loading="lazy"`, rozměry `width`/`height` kvůli CLS.
+- **OG obrázek** 1200×630 (`assets/img/og-image.jpg`) pro sdílení.
+- Fotky okolí od jiných uživatelů ceskehory.cz (kaple Tesařov) **nepoužívat** bez souhlasu autorů.
+- Při výměně fotek: zkontrolovat pořadí galerie, alt texty v CS/PL/DE, `w`/`h` v `content.py`, spustit optimalizaci a build.
+- Chybějící fotky (zima/léto, výhled, exteriér v zimě): zapsat do otevřených bodů, jen pokud je majitelé mají.
 
 ---
 
 ## 8. SEO, GDPR, měření
 
-- Každý jazyk: unikátní `<title>` a meta description (≤ 155 znaků), `lang`, JSON-LD `LodgingBusiness` (už v `build.py`).
-- Po vyplnění `site_url`: canonical, `hreflang` (cs, pl, de, x-default), `sitemap.xml`, `robots.txt` bez `Disallow`. Přepni `CONFIG["indexing"]` na `True` **až při ostrém spuštění**.
-- OG obrázek 1200×630 pro sdílení (z hlavní fotky, `TODO` až budou originály).
-- Žádné cookies, žádné trackery, žádné iframy (mapy, YouTube) bez souhlasu. Mapa jsou jen odkazy na Mapy.cz a Google Maps.
-- Měření návštěvnosti: zatím žádné. Pokud majitelé budou chtít, navrhni nástroj bez cookies (Plausible / Umami) a připrav místo v `build.py`.
-- Právní údaje (provozovatel, IČO, případné zásady ochrany osobních údajů) jen z podkladů od majitelů, nic nevymýšlej (`TODO(majitel)`).
+- Každý jazyk: unikátní `<title>` (≤ 60) a meta description (≤ 155), `lang`, canonical, `hreflang` (cs, pl, de, x-default), OG a Twitter meta (`og:locale`, `og:image`), JSON-LD `LodgingBusiness` **jen s ověřenými údaji** (check-in/out, zvířata, vybavení, `sameAs` Booking.com, bez ceny, hodnocení, telefonu a počtu pokojů).
+- `CONFIG["site_url"] = "https://www.apartmankorenov.cz"`, `CONFIG["indexing"] = True`: `robots.txt` povoluje indexaci a odkazuje na `sitemap.xml` (3 adresy).
+- Žádné cookies, žádné trackery, žádné iframy. Mapa jsou jen odkazy na Mapy.cz a Google Maps.
+- **Měření:** zatím stačí **Google Search Console** (výkon ve vyhledávání, indexace, dotazy, země) a **Seznam Webmaster Tools** (Seznam má v Česku stále významný podíl). Ty neukážou návštěvnost mimo vyhledávání ani **kliknutí na Booking.com**. Pokud to majitelé budou chtít, navrhni nástroj **bez cookies** (Plausible nebo Umami, případně vlastní počítání kliknutí), doplň místo v `build.py` a zmínku do informací o ochraně údajů. Do té doby žádný skript třetí strany.
+- Právní údaje (provozovatel, IČO, zásady ochrany osobních údajů) jen z podkladů od majitelů (`TODO(majitel)`).
 
 ---
 
 ## 9. Kvalita, přístupnost, výkon
 
-- Lighthouse (mobil): Performance ≥ 95, Accessibility 100, Best Practices 100, SEO 100.
-- WCAG 2.2 AA: jeden H1 na stránku, skip-link (už je), viditelný focus (už je), kontrast textu min. 4,5:1, alt texty, ovládání menu a galerie klávesnicí (Esc, šipky), `aria-expanded` u menu.
-- Funkční od 320 px bez vodorovného scrollu (teď ověřeno na 390 px, ověř i 320 px).
-- Bez layout shiftu (rozměry obrázků).
-- Váha úvodu do ~1 MB bez lazy obrázků.
-- Playwright test: pro každý ze 3 jazyků načtení bez chyb v konzoli, funkční menu, lightbox, přepínač jazyků, žádný vodorovný scroll na 390 px.
+Výsledek F4 na živém webu (`docs/QA-F4.md`): **Lighthouse mobil 100 / 100 / 100 / 100** (CS, PL, DE), `npm run qa` 218 PASS, 3 WARN (jen Booking.com 202), 0 FAIL, axe 0 nálezů, CLS 0, váha úvodu ~335 kB.
+
+Pravidla pro každou další změnu:
+- Lighthouse (mobil): Performance ≥ 95, Accessibility, Best Practices a SEO 100.
+- WCAG 2.2 AA: jeden H1, skip-link, viditelný focus, kontrast ≥ 4,5:1, alt texty, klávesnice (Esc, šipky), `aria-expanded`, landmarky (sticky lišta je `<aside aria-label>`).
+- Funkční od 320 px bez vodorovného scrollu, i bez JavaScriptu.
+- Bez layout shiftu, váha úvodu do ~1 MB.
+- `npm run qa` (lokálně přes vlastní server, živě přes `BASE=https://www.apartmankorenov.cz npm run qa`).
 
 ---
 
 ## 10. Postup po fázích
 
-| Fáze | Obsah | Výstup ke schválení |
+| Fáze | Obsah | Stav |
 |---|---|---|
-| **F0 – Příprava** | Přečíst kód verze 0.1, rozhodnout o git repozitáři, `CLAUDE.md` (příkazy, struktura, jak změnit text/foto), `npm`/Playwright pro screenshoty | Strom projektu, `python3 build.py` běží |
-| **F1 – Fotky** | Výměna fotek za verze bez vodoznaku, optimalizace (`srcset`, WebP), kontrola alt textů a pořadí galerie | Screenshoty hero a galerie (390/768/1440) |
-| **F2 – Obsah** | Ověřit fakta s majiteli, doplnit `CONFIG` (rezervační URL, kontakt, PSČ, provozovatel), doladit texty, případně FAQ (příjezd/odjezd, psi, parkování), jen z podkladů | Seznam `TODO(majitel)` a `NÁVRH`, screenshoty CS |
-| **F3 – Jazyky a SEO** | Review PL a DE (rodilý mluvčí), hreflang, sitemap, OG obrázek, JSON-LD | Screenshoty PL a DE, výpis meta tagů |
-| **F4 – QA a testovací nasazení** | Playwright, Lighthouse, kontrola odkazů a přístupnosti, nasazení na GitHub Pages s `noindex` | Report: skóre, výsledky testů, URL náhledu |
-| **F5 – Ostré spuštění** | Doména, `site_url`, `indexing=True`, DNS a HTTPS (návod v `docs/SPRAVA.md`), kontrola indexace | Návod hotový, web na ostré doméně |
+| **F0 – Příprava** | Kód v0.1, git, `CLAUDE.md`, Playwright | ✅ hotovo |
+| **F1 – Fotky** | Fotky bez vodoznaku, `srcset`/WebP, alt texty | ✅ hotovo |
+| **F2 – Obsah** | Booking.com, PSČ, praktické informace, zvířata, kontakt přes Booking | ✅ hotovo |
+| **F3 – Jazyky a SEO** | OG obrázek, JSON-LD, hreflang, sitemap, PL vykání | ✅ hotovo (rodilý mluvčí PL/DE zbývá) |
+| **F4 – QA** | Playwright, axe, Lighthouse, oprava navigace bez JS, kanonické odkazy, landmark | ✅ hotovo, report `docs/QA-F4.md` |
+| **F5 – Spuštění a provoz** | `docs/SPRAVA.md` (DNS u Českého hostingu, GitHub Pages, `CNAME`, HTTPS), Search Console, Seznam Webmaster Tools, odkazy na web z Booking.com a dalších míst | ⏳ zbývá |
 
-Na konci každé fáze napiš: 1. co je hotové, 2. screenshoty, 3. nové `TODO(majitel)` / `NÁVRH`, 4. rozhodnutí, která jsi udělal sám, a proč, 5. otázky na mě.
+Na konci každé práce: 1. co je hotové, 2. výsledek testů/screenshoty, 3. nové `TODO(majitel)` / `NÁVRH`, 4. rozhodnutí, která jsi udělal sám, a proč, 5. otázky.
 
 ---
 
-## 11. Otevřené body (k 15. 11. 2026)
+## 11. Otevřené body (k 14. 12. 2026)
 
-- Odkaz a typ **rezervačního systému**: zatím neznámý, doplní se (jazykové verze odkazu?).
-- **Kontakt** (telefon, e-mail, případně WhatsApp), **PSČ**, provozovatel/IČO.
-- **Skutečná dispozice** (fotky vs. „1+1“, viz kapitola 3). Počet hostů je potvrzený: 4.
-- Aktuálnost údajů z inzerátu (vybavení, vzdálenosti, psi).
-- **Fotky bez vodoznaku** od majitelů (teď jsou z inzerátu s vodoznakem ceskehory.cz).
-- Rodilý mluvčí pro **PL a DE**.
-- **Angličtina**: doplní se později (viz kapitola 2).
-- Zda majitelé chtějí **ceník, FAQ, recenze** (jen skutečné, se souhlasem hostů).
-- **Doména zatím neexistuje**: testovací provoz na GitHub Pages s `noindex`, doména a `site_url` až před ostrým spuštěním.
+- **Kontakt a provozovatel:** vlastní e-mail/telefon a provozovatel/IČO zatím nejsou (záměr: kontakt jen přes Booking.com).
+- **Přistýlka:** `TODO(majitel)`: v lůžkách odstraněna podle Booking.com, ověřit.
+- **Rodilý mluvčí pro PL a DE** (texty jsou už indexované, komentáře `NÁVRH (překlad z CS)` u `contact_lead`).
+- **Angličtina:** později.
+- **Repo `podklady/`:** obsahuje originály fotek x1–x11 a soubor z jiného projektu, který s webem nesouvisí; viditelnost repa a obsah `podklady/` řeší Lukáš (viz bod „Hosting“: Pages jsou veřejné).
+- **Search Console a Seznam Webmaster Tools:** ověřit doménu (DNS TXT u Českého hostingu), odeslat `sitemap.xml`.
+- **Odkaz na nový web** doplnit na Booking.com (pokud to listing umožňuje), ceskehory.cz a sociální sítě.
+- **Měření kliknutí na Booking.com** (nástroj bez cookies), jen pokud o to majitelé stojí.
+- **Ceník, FAQ, recenze:** jen pokud majitelé chtějí (jen skutečné, se souhlasem hostů).
 
 ---
 
@@ -191,5 +177,7 @@ Na konci každé fáze napiš: 1. co je hotové, 2. screenshoty, 3. nové `TODO(
 - Žádné stock ani AI generované fotky apartmánu, žádné cizí fotky bez souhlasu autora.
 - Žádné Google Fonts CDN, trackery, cookie lišty bez důvodu, iframy.
 - Žádný carousel v hero, žádné automatické přehrávání.
-- Neměň obsah `podklady/` (originály fotek z inzerátu, záloha původního zadání a skript `stahnout-fotky.ps1`, který už není potřeba).
-- Nepřidávej framework ani build řetězec bez mého souhlasu.
+- Neměň obsah `podklady/` (originály fotek a pomocné soubory).
+- Neměň texty dispozice a schválené sekce „Před příjezdem“ bez pokynu.
+- Nepřidávej framework ani nový build řetězec bez souhlasu.
+- Nepushuj bez schválení a nesahej na nastavení DNS, domény ani GitHub Pages (to dělá Lukáš).
