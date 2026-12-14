@@ -75,7 +75,7 @@ GitHub Pages jsou **veřejně dostupné**, i když je repo privátní. V repu pr
 
 ## 9. Google Search Console
 
-1. **Ověření vlastnictví domény:** přes DNS záznam TXT u Českého hostingu. *Postup doplní Lukáš (místo pro odkaz/poznámku):* `TODO(Lukáš): odkaz na postup ověření domény v GSC`.
-2. **Odeslání sitemapy:** v GSC → Sitemaps zadat `https://www.apartmankorenov.cz/sitemap.xml`.
+1. **Ověření vlastnictví domény:** hotovo. Doména `apartmankorenov.cz` je v Google Search Console ověřena jako typ **Doména** přes DNS záznam TXT u Českého hostingu. Záznam TXT se nesmí z DNS mazat, jinak ověření zanikne. Hodnota záznamu a přístup do GSC se v repu neuvádějí.
+2. **Sitemapa:** `https://www.apartmankorenov.cz/sitemap.xml` je odeslána a načtena (3 adresy: `/`, `/pl/`, `/de/`). Po přidání jazyka nebo stránky ji `python build.py` přegeneruje a GSC ji načte sama.
 3. **Kde sledovat:** indexace v sekci **Stránky** (Indexing → Pages), dotazy a zobrazení v sekci **Výkon** (Performance).
 4. Seznam Webmaster Tools a analytika zatím ne, později podle potřeby.
