@@ -117,9 +117,14 @@ def json_ld(lang):
         "checkinTime": "12:00",
         "checkoutTime": "10:30",
         "petsAllowed": True,
+        # Jen vybavení uvedené na webu (sekce Vybavení / Před příjezdem).
         "amenityFeature": [
             {"@type": "LocationFeatureSpecification", "name": n, "value": True}
-            for n in ("Wi-Fi", "TV", "Parking")
+            for n in (
+                "Free Wi-Fi", "TV", "Free parking", "Kitchen", "Dishwasher", "Microwave", "Refrigerator",
+                "Electric kettle", "Coffee maker", "Toaster", "Shower", "Hair dryer", "Towels", "Bed linen",
+                "Shoe dryer", "Fire pit", "Pets allowed",
+            )
         ],
     }
     if CONFIG["postal_code"]:
@@ -128,6 +133,10 @@ def json_ld(lang):
         data["email"] = CONFIG["email"]
     if CONFIG["phone"]:
         data["telephone"] = CONFIG["phone"]
+    # Vlastní nabídka na Booking.com (jediný rezervační kanál), bez jazykových parametrů.
+    booking_main = booking_url("cs")
+    if booking_main:
+        data["sameAs"] = [booking_main.split("?")[0]]
     if CONFIG["site_url"]:
         data["url"] = CONFIG["site_url"].rstrip("/") + "/" + t["path"]
         data["image"] = CONFIG["site_url"].rstrip("/") + "/assets/img/" + OG_IMAGE
