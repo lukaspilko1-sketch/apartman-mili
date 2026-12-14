@@ -95,3 +95,22 @@ Pozn.: při načtení bez scrollu se stáhne i 9 dalších fotek (lazy loading v
 **C) Landmark pro sticky lištu (přístupnost, drobné).** Axe hlásí `region/moderate`: `.sticky-cta` leží mimo landmark. Návrh: změnit `<div class="sticky-cta">` na `<aside class="sticky-cta" aria-label="…">` (popisek přeložit do CS/PL/DE).
 
 **D) Bez zásahu:** Lighthouse Performance 99–100 (TBT 140 ms v DE) leží v rozptylu měření, nic není potřeba opravovat. Cache hlavičky GitHub Pages (`max-age=600`) neovlivníme.
+
+## Po opravách (živý web, verze `378d82d`)
+
+Návrhy A, B a C byly schváleny a provedeny v samostatných commitech (`fix: přepínač jazyků…`, `fix: navigace bez JavaScriptu…`, `feat: sticky lišta jako <aside>…`). Změřeno znovu na https://www.apartmankorenov.cz po nasazení GitHub Pages (živé HTML obsahuje `<aside class="sticky-cta" aria-label="…">`).
+
+| Kontrola | Před | Po |
+|---|---|---|
+| Testy `npm run qa` (živý web) | 206 PASS, 12 WARN, 6 FAIL | **218 PASS, 3 WARN, 0 FAIL** |
+| Bez JS na mobilu (390 a 320 px × 3 jazyky): navigace | FAIL (6×) | PASS: statický seznam odkazů + přepínač jazyků |
+| Přepínač jazyků: kanonická cílová URL | WARN (6×), `/pl/index.html`, `/index.html` | PASS: `/pl/`, `/de/`, `/` |
+| axe `region/moderate` (sticky lišta) | WARN (3×) | PASS: 0 nálezů |
+| Booking.com CS/PL/DE | WARN (HTTP 202, ochrana proti robotům) | WARN (beze změny, ověřit ručně) |
+| Lighthouse Performance CS / PL / DE | 99 / 100 / 99 | 100 / 100 / 100 |
+| Lighthouse Accessibility, Best Practices, SEO | 100 / 100 / 100 | 100 / 100 / 100 |
+| LCP / TBT / CLS (CS) | 1,7 s / 50 ms / 0 | 1,4 s / 60 ms / 0 |
+
+Zbylé 3 varování jsou jen Booking.com a nejde o chybu webu. Lighthouse se mezi běhy mírně liší, rozdíl v Performance (99 → 100) je v rozptylu měření a není přičitatelný změnám.
+
+**Další změny souvisejí s opravou A:** `tools/screenshots.mjs` i `tests/qa.mjs` si spouštějí vlastní lokální server (`tools/serve.mjs`), protože odkazy na složky nefungují přes `file://`. `npm run qa` běží ve výchozím stavu lokálně, na živý web se míří přes `BASE=https://www.apartmankorenov.cz npm run qa`. Třída `js` se nově nastavuje inline skriptem v `<head>` (dřív na konci `<body>`), aby se pravidla pro stav bez JS neprojevila ani na okamžik uživatelům s JS.
