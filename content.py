@@ -24,10 +24,10 @@ CONFIG = {
     "whatsapp": "",
     # TODO(majitel): provozovatel (jméno/firma, IČO) pro patičku. Prázdné = nezobrazí se.
     "operator": "",
-    # TODO(lukas): veřejná adresa webu (kanonické URL a hreflang). Bez ní se hreflang negeneruje.
-    "site_url": "",
-    # Dokud web běží testovacně, nesmí do vyhledávačů. Při ostrém spuštění přepnout na True.
-    "indexing": False,
+    # Veřejná adresa webu (canonical, hreflang, sitemap). Musí odpovídat souboru CNAME v kořeni repa.
+    "site_url": "https://www.apartmankorenov.cz",
+    # Ostrý provoz: indexace zapnutá (meta robots, robots.txt, sitemap.xml).
+    "indexing": True,
     "street": "Kořenov 659",
     "locality": "Kořenov",
     "postal_code": "468 49",  # z inzerátu na Booking.com (13. 12. 2026)
