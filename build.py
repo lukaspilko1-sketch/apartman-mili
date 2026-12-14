@@ -27,7 +27,10 @@ def rel(lang):
 
 
 def page_href(src_lang, dst_lang):
-    return rel(src_lang) + T[dst_lang]["path"] + "index.html"
+    """Kanonická adresa jazykové verze (složka, bez index.html). Nefunguje přes file://, viz CLAUDE.md."""
+    if src_lang == dst_lang:
+        return "./"
+    return (rel(src_lang) + T[dst_lang]["path"]) or "./"
 
 
 GALLERY_SIZES = "(min-width: 901px) 380px, 50vw"

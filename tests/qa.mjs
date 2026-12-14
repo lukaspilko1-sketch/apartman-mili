@@ -1,15 +1,18 @@
 // QA živého (nebo lokálního) webu: Playwright testy + axe-core + SEO + odkazy + výkon.
-// Použití:  node tests/qa.mjs                      (živý web https://www.apartmankorenov.cz)
-//           BASE=http://localhost:8000 node tests/qa.mjs
+// Použití:  npm run qa                                  (lokální server nad složkou repa, volný port)
+//           BASE=https://www.apartmankorenov.cz npm run qa    (živý web)
 //           OUT=cesta/vysledky.json node tests/qa.mjs
 // Výstup: řádky PASS/WARN/FAIL na konzoli + JSON s výsledky (OUT, výchozí tests/qa-results.json).
 import { chromium } from 'playwright';
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { startServer } from '../tools/serve.mjs';
 
 const require = createRequire(import.meta.url);
-const BASE = (process.env.BASE || 'https://www.apartmankorenov.cz').replace(/\/$/, '');
+const SITE = 'https://www.apartmankorenov.cz'; // kanonická doména (canonical, hreflang, sitemap, JSON-LD)
+const localServer = process.env.BASE ? null : await startServer(path.resolve(import.meta.dirname, '..'));
+const BASE = (process.env.BASE || localServer.url).replace(/\/$/, '');
 const OUT = process.env.OUT || path.resolve(import.meta.dirname, 'qa-results.json');
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -26,6 +29,7 @@ const rec = (area, name, status, detail = '') => {
 };
 const check = (area, name, ok, detail = '') => rec(area, name, ok ? 'PASS' : 'FAIL', detail);
 const url = (l) => `${BASE}/${LANGS[l]}`;
+const site = (l) => `${SITE}/${LANGS[l]}`;
 
 const browser = await chromium.launch();
 
@@ -199,7 +203,7 @@ for (const l of Object.keys(LANGS)) htmls[l] = await (await fetch(url(l))).text(
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const robots = await (await fetch(`${BASE}/robots.txt`)).text();
 const smUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const want = Object.keys(LANGS).map((l) => url(l));
+const want = Object.keys(LANGS).map((l) => site(l));
 for (const l of Object.keys(LANGS)) {
   const h = htmls[l]; const area = `seo ${l}`;
   const title = h.match(/<title>([^<]*)<\/title>/)[1];
@@ -207,9 +211,9 @@ for (const l of Object.keys(LANGS)) {
   check(area, '<title> ≤ 60 znaků', title.length <= 60 && title.length > 20, `${title.length} zn.: ${title}`);
   check(area, 'meta description ≤ 155 znaků', desc.length <= 155 && desc.length > 70, `${desc.length} zn.`);
   const canon = [...h.matchAll(/rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
-  check(area, 'canonical = adresa stránky', canon.length === 1 && canon[0] === url(l), canon.join(','));
+  check(area, 'canonical = adresa stránky', canon.length === 1 && canon[0] === site(l), canon.join(','));
   const hl = [...h.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => `${m[1]}=${m[2]}`);
-  check(area, 'hreflang cs, pl, de, x-default absolutní', ['cs=' + url('cs'), 'pl=' + url('pl'), 'de=' + url('de'), 'x-default=' + url('cs')].every((x) => hl.includes(x)) && hl.length === 4, hl.join(' '));
+  check(area, 'hreflang cs, pl, de, x-default absolutní', ['cs=' + site('cs'), 'pl=' + site('pl'), 'de=' + site('de'), 'x-default=' + site('cs')].every((x) => hl.includes(x)) && hl.length === 4, hl.join(' '));
   check(area, 'bez noindex', !/noindex/i.test(h) && /content="index, follow"/.test(h));
   check(area, 'bez textu NÁVRH / TODO v HTML', !/NÁVRH|TODO/.test(h));
   let ld;
@@ -219,12 +223,12 @@ for (const l of Object.keys(LANGS)) {
     const keys = Object.keys(ld);
     const forbidden = ['priceRange', 'aggregateRating', 'review', 'telephone', 'email', 'numberOfRooms'].filter((k) => keys.includes(k));
     check(area, 'JSON-LD: žádné neověřené údaje (cena, hodnocení, telefon, e-mail, počet pokojů)', forbidden.length === 0, forbidden.join(',') || `klíče: ${keys.join(',')}`);
-    check(area, 'JSON-LD: url a PSČ', ld.url === url(l) && ld.address?.postalCode === '468 49');
+    check(area, 'JSON-LD: url a PSČ', ld.url === site(l) && ld.address?.postalCode === '468 49');
   }
   check(area, 'og:image existuje a je absolutní', /property="og:image" content="https:\/\/www\.apartmankorenov\.cz\/assets\/img\/og-image\.jpg"/.test(h));
 }
 check('seo', 'sitemap = 3 adresy shodné s canonical/hreflang', smUrls.length === 3 && want.every((u) => smUrls.includes(u)), smUrls.join(' '));
-check('seo', 'robots.txt povoluje indexaci a odkazuje na sitemap', /Allow: \//.test(robots) && !/Disallow: \/\s/.test(robots) && robots.includes(`${BASE}/sitemap.xml`));
+check('seo', 'robots.txt povoluje indexaci a odkazuje na sitemap', /Allow: \//.test(robots) && !/Disallow: \/\s/.test(robots) && robots.includes(`${SITE}/sitemap.xml`));
 
 // ------------------------------------------------------------------ 5) odkazy
 const ext = new Map(); const anchorsBad = [];

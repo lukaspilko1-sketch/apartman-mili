@@ -7,7 +7,8 @@ Statický třijazyčný web (CS/PL/DE) apartmánu v Kořenově. Zadání a fáze
 python build.py            # přegeneruje index.html, pl/, de/, robots.txt (na Windows `python`, ne `python3`)
 npm run screenshots        # screenshoty 390/768/1440 px × cs/pl/de do screenshots/
 ```
-Po `npm install` + `npx playwright install chromium` (jednorázově). Žádný dev server, stačí otevřít HTML ze souboru.
+Po `npm install` + `npx playwright install chromium` (jednorázově). **Lokální náhled:** `python -m http.server 8000` a otevřít `http://localhost:8000/` (nikoli soubor z disku: odkazy na jazyky míří na složky `pl/`, `de/`, které přes `file://` nefungují).
+QA: `npm run qa` (spustí si vlastní lokální server; živý web: `BASE=https://www.apartmankorenov.cz npm run qa`). `screenshots` a `qa` si také spouštějí vlastní server (`tools/serve.mjs`).
 
 ## Struktura
 - `content.py` – **jediný zdroj** textů (`T["cs"|"pl"|"de"]`), konfigurace (`CONFIG`), fotek (`HERO_PHOTO`, `LOCATION_PHOTO`, `GALLERY`)
