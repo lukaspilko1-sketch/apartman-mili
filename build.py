@@ -461,7 +461,7 @@ def render(lang):
   <p class="wrap footer__legal">© {YEAR} {esc(CONFIG['name'])}. {esc(t['footer_rights'])}</p>
 </footer>
 
-<div class="sticky-cta"><a class="btn btn--primary" {book}>{esc(t['cta_book'])} <span class="arrow" aria-hidden="true">→</span></a></div>
+<aside class="sticky-cta" aria-label="{esc(t['sticky_label'])}"><a class="btn btn--primary" {book}>{esc(t['cta_book'])} <span class="arrow" aria-hidden="true">→</span></a></aside>
 
 <dialog class="lightbox" id="lightbox" aria-label="{esc(t['gallery_title'])}">
   <button class="lightbox__close" type="button" aria-label="{esc(t['close'])}">×</button>
