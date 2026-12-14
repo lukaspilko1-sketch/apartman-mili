@@ -1,7 +1,7 @@
 # SUPERPROMPT – web Apartmán Mili (Kořenov)
 
 > Zadání a pracovní pravidla pro Claude Code. **Verze 3.0 · 14. 12. 2026** · Lukáš (webmaster) s Claude.
-> Stav: fáze F0–F4 hotové, web běží ostře na https://www.apartmankorenov.cz. Zbývá F5 (dokumentace, Search Console) a otevřené body v kapitole 11.
+> Stav: fáze F0–F5 hotové, web běží ostře na https://www.apartmankorenov.cz. Search Console je ověřena a sitemapa odeslána. Zbývají jen otevřené body v kapitole 11.
 
 ---
 
@@ -151,7 +151,7 @@ Pravidla pro každou další změnu:
 | **F2 – Obsah** | Booking.com, PSČ, praktické informace, zvířata, kontakt přes Booking | ✅ hotovo |
 | **F3 – Jazyky a SEO** | OG obrázek, JSON-LD, hreflang, sitemap, PL vykání | ✅ hotovo (rodilý mluvčí PL/DE zbývá) |
 | **F4 – QA** | Playwright, axe, Lighthouse, oprava navigace bez JS, kanonické odkazy, landmark | ✅ hotovo, report `docs/QA-F4.md` |
-| **F5 – Spuštění a provoz** | `docs/SPRAVA.md` (DNS u Českého hostingu, GitHub Pages, `CNAME`, HTTPS), Search Console, Seznam Webmaster Tools, odkazy na web z Booking.com a dalších míst | ⏳ zbývá |
+| **F5 – Spuštění a provoz** | `docs/SPRAVA.md` (DNS u Českého hostingu, GitHub Pages, `CNAME`, HTTPS), Search Console (ověřeno DNS TXT, sitemapa odeslána a načtena), odkazy na web z Booking.com a dalších míst jsou v kap. 11 | ✅ hotovo |
 
 Na konci každé práce: 1. co je hotové, 2. výsledek testů/screenshoty, 3. nové `TODO(majitel)` / `NÁVRH`, 4. rozhodnutí, která jsi udělal sám, a proč, 5. otázky.
 
@@ -164,7 +164,7 @@ Na konci každé práce: 1. co je hotové, 2. výsledek testů/screenshoty, 3. n
 - **Rodilý mluvčí pro PL a DE** (texty jsou už indexované, komentáře `NÁVRH (překlad z CS)` u `contact_lead`).
 - **Angličtina:** později.
 - **Repo `podklady/`:** obsahuje originály fotek x1–x11 a soubor z jiného projektu, který s webem nesouvisí; viditelnost repa a obsah `podklady/` řeší Lukáš (viz bod „Hosting“: Pages jsou veřejné).
-- **Search Console a Seznam Webmaster Tools:** ověřit doménu (DNS TXT u Českého hostingu), odeslat `sitemap.xml`.
+- **Seznam Webmaster Tools:** volitelné, zatím jen Google Search Console (ta je ověřená a má odeslanou sitemapu).
 - **Odkaz na nový web** doplnit na Booking.com (pokud to listing umožňuje), ceskehory.cz a sociální sítě.
 - **Měření kliknutí na Booking.com** (nástroj bez cookies), jen pokud o to majitelé stojí.
 - **Ceník, FAQ, recenze:** jen pokud majitelé chtějí (jen skutečné, se souhlasem hostů).

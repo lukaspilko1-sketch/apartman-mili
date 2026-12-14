@@ -38,10 +38,9 @@ QA: `npm run qa` (spustí si vlastní lokální server; živý web: `BASE=https:
 - **Dispozice** („Obývací a ložnicový pokoj“) a sekce „Před příjezdem“ (údaje z Booking.com) jsou schválené, texty neměnit bez pokynu.
 - Menu přepíná na mobilní verzi do 1180 px (nejširší je polské menu, počítá se i se 4. jazykem).
 - **Ostrý provoz:** web běží na https://www.apartmankorenov.cz (www je primární, holá doména přesměrovává), indexace je zapnutá (`CONFIG["indexing"] = True`), soubor `CNAME` se nesmí smazat. Zatím jediné měření je Google Search Console (analytika a Seznam Webmaster Tools později). Provozní návod: `docs/SPRAVA.md`, výsledky kontroly kvality: `docs/QA-F4.md`.
-- **Stav fází:** F0–F4 hotové, F5 (provoz a dokumentace) probíhá.
+- **Stav fází:** F0–F5 hotové. Search Console je ověřena (doména, DNS TXT) a sitemapa odeslána a načtena.
 
 ## Budoucí úkoly (neblokující)
 - Vlastní e-mail a telefon, provozovatel/IČO.
-- Google Search Console: ověření domény (TXT) a odeslání sitemapy.
 - Anglická verze (zatím ne, viz `ENABLED_LANGS`).
 - Kontrola PL a DE rodilým mluvčím.
